@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 3</h1>
+    <script>
+        let nameBook=prompt("Tên sách: ");
+        let bookGener=prompt("Thể loại sách (Khoa học, Lịch sử, Văn học, Truyện) ");
+            // let bookStatus=prompt("Tình trạng ");
+        if(bookGener.toLowerCase()==="khoa học"|| bookGener.toLowerCase()==="lịch sử"){
+            console.log(`Sách này có sẵn trong thư viện`);
+        } else if(bookGener.toLowerCase()==="văn học"|| bookGener.toUpperCase()==="truyện"){
+            console.log(`Sách này có thể đọc giải trí`);
+        } else{
+            console.log(`Sách đã được mượn.`);
+        }
+
+    </script>
+</body>
+</html>

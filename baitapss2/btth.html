@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let userName =prompt("Tên người dùng");
+        let role=prompt("Vai trò('admin', 'student', 'guest')").trim().toLowerCase();
+        let accountBalance=Number(prompt("Số dư tài khoản"));
+        let status=prompt(`nhập 'true' nếu đang hoạt động
+                         hoặc để rỗng/nhập khác để coi như bị khóa`).toLowerCase();
+        let numberOfDaysOverdue=Number(prompt("Số ngày quá hạn trả sách"));
+        userName=userName.trim().toUpperCase();
+        let roleMessage = "";
+        switch (role) {
+            case "admin":
+              roleMessage = "Chào Admin, bạn có toàn quyền hệ thống";
+                break;
+            case "student":
+                roleMessage = "Chào sinh viên, bạn có thể mượn sách";
+                break;
+            case "guest":
+                roleMessage = "Chào khách, bạn chỉ có thể đọc tại chỗ";
+                break;
+            default:
+                roleMessage = "Lỗi: Vai trò không hợp lệ!";
+                break;
+        }
+        // kiểm tra mượn sách
+        let result="";
+        if (userName==="") {
+            result="YÊU CẦU MƯỢN BỊ TỪ CHỐI(Chưa có tên)";
+        } else if(role!="admin" && role!="student"){
+            result="YÊU CẦU MƯỢN BỊ TỪ CHỐI(Không phải admin và học sinh)";
+        } else if(accountBalance<=0){
+            result="YÊU CẦU MƯỢN BỊ TỪ CHỐI(Số dư không đủ)";
+        } else if(status!="true"){
+             result="YÊU CẦU MƯỢN BỊ TỪ CHỐI(Tài khoản không hoạt động)";
+        } else{
+            result="ĐƯỢC PHÉP MƯỢN SÁCH";
+        }
+        // KIỂM TRA PHÍ PHẠT
+        let penaltyFee=0;
+        let penaltyMessenger="";
+        if (numberOfDaysOverdue<=0) {
+            penaltyFee=0;
+            penaltyMessenger="Cảm ơn đã trả đúng hạn"
+        } else if(numberOfDaysOverdue<=5){
+            penaltyFee=`Tiền phạt: ${numberOfDaysOverdue*5000} VND`;
+            penaltyMessenger=`Qúa hạn ${numberOfDaysOverdue} ngày`;
+        } else if(numberOfDaysOverdue<=10){
+              penaltyFee=`Tiền phạt: ${numberOfDaysOverdue*10000} VND`;
+            penaltyMessenger=`Qúa hạn ${numberOfDaysOverdue} ngày`;
+        } else{
+            penaltyFee=200000;
+            penaltyMessenger="Quá hạn 10 ngày. Tài khoản đã bị khóa";
+        }
+
+        console.log(
+        `--- HỆ THỐNG TRẢ MƯỢN---
+        Người dùng: ${userName}
+        Quyền hạn: ${roleMessage}
+        Kết quả mượn: ${result}
+        Tình trạng trả sách: ${penaltyMessenger}
+        Tiền phạt: ${penaltyFee} VNĐ`
+        );
+        
+    </script>
+</body>
+</html>

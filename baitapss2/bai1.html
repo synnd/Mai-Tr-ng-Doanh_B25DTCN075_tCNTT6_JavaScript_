@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 1</h1>
+    <script>
+        let nameBook=prompt("Tên sách: ");
+        let nameAuthur=prompt("Tác giả: ");
+        let yearOfPublication=Number(prompt("Năm xuất bản: "));
+
+        if (yearOfPublication===new Date().getFullYear()){
+            console.log(`Đây là sách mới`);
+        } else if(yearOfPublication >= currentYear - 5 && yearOfPublication < currentYear) {
+            console.log(`Sách khá mới`);
+        } else{
+            console.log(`Sách cũ`);
+        }
+    </script>
+</body>
+</html>
