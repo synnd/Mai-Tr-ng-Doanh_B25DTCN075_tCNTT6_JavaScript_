@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 2</h1>
+    <script>
+        let totalReturn= Number(prompt("Hôm nay có bao nhiêu lượt trả sách?"));
+        let count=1;
+         let payments=0;
+        while(count<=totalReturn){
+             console.log("----- Lượt trả thứ " + count + " -----");
+
+            let tenNguoiTra = prompt("Nhập tên người trả:");
+            let tenSach = prompt("Nhập tên sách:");
+            let soNgayMuon = Number(prompt("Nhập số ngày đã mượn (≥ 1):"));
+            do{
+                if (soNgayMuon<1||!Number.isInteger(soNgayMuon)) {
+                    alert("Số ngày mượn không hợp lệ");
+                }
+            } while(soNgayMuon<1||Number.isInteger(soNgayMuon))
+        
+            if (soNgayMuon<=14) {
+                console.log(`Trả đúng hạn`);
+            } else if(soNgayMuon<=21){
+                console.log(`Trả muộn nhẹ . Phạt nhắc nhở`);
+                payments++;
+            } else {
+                console.log(`Qúa hạn nghiêm trọng. Cần ghi biên bản phạt`);
+                payments++;
+            }
+            count++;
+        }
+
+        console.log(`
+        Tổng số lượt mượn sách: ${totalReturn}
+        Số lượt trả muộn: ${payments}`);
+        
+    </script>
+</body>
+</html>

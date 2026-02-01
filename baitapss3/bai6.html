@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 6</h1>
+    <script>
+        let totalFeedback=0;
+        let severityFeedback=0;
+        let aveFeedback=0;
+        let mildFeedback=0;
+        let suggestionsForImprovement=0;
+        let positiveFeedback=0;
+        do {
+            choice=prompt(`Có khiếu nại/ phản hồi mới từ bạn đọc không?(có/không)`);
+            choice=choice.trim().toLowerCase();
+            if (choice!=="có" && choice!=="không"){
+                alert(`Lựa chọn không phù hợp. Hãy nhập 'có' hoặc 'không'`);
+                continue;
+            }
+
+            switch (choice) {
+                case "có" :
+                    let yourName=prompt("Tên bạn đọc");
+                    while (yourName==="") {
+                        alert("Tên bạn không được để trống");
+                        yourName=prompt("Tên bạn đọc");
+                    }    
+                    let id =prompt("Mã thẻ");
+                    let feedback=+prompt(`
+                    1. Phản hồi/ Khiếu nại
+                    2. Đề xuất cả thiện
+                    3. Phản hồi tích cực/ Khen ngợi`);
+        
+                   while (!Number.isInteger(feedback)||feedback>3|| feedback<1) {
+                    alert("Lựa chọn không hợp lệ. Hãy chọn lại");
+                    feedback=+prompt(`
+                    1. Phản hồi/ Khiếu nại
+                    2. Đề xuất cả thiện
+                    3. Phản hồi tích cực/ Khen ngợi`);
+                   }
+                    
+                   if (feedback===1) {
+                    let severity=+prompt(`
+                    Mức độ nghiêm trọng
+                    1. Nhẹ
+                    2. Trung Bình
+                    3. Nghiêm trọng`);
+                    while (severity<1|| severity>3|| !Number.isInteger(severity)) {
+                        alert("Lựa chọn không hợp lệ. Hãy chọn lại");
+                         severity=+prompt(`
+                    Mức độ nghiêm trọng
+                    1. Nhẹ
+                    2. Trung Bình
+                    3. Nghiêm trọng`);
+                    }
+                        if (severity===3) {
+                            console.log("Chuyển ngay lãnh đạo- Khiếu nại nghiêm trọng");
+                            severityFeedback++;
+                        } else if (severity===2){
+                            console.log("Ghi nhận, sẽ xử lí trong ngày");
+                            aveFeedback++;
+                        } else{
+                            console.log("Xử lý ngay");
+                            mildFeedback++;
+                        }
+                    
+                   } else if (feedback===2){
+                        console.log("Cảm ơn! Đề xuất được ghi nhận");
+                        severityFeedback++;
+                   } else {
+                        console.log("Cảm ơn bạn đã phản hồi tích cực");
+                        positiveFeedback++;
+                   }
+                   totalFeedback++;
+                break;
+                
+                case "không":
+                   console.log(`
+                    Tổng số phản hồi/khiếu nại đã xử lý: ${totalFeedback}
+                    Số khiếu nại nghiêm trọng (mức 3): ${severityFeedback}
+                    Số khiếu nại trung bình (mức 2): ${aveFeedback}
+                    Số khiếu nại nhẹ (mức 1) : ${mildFeedback}
+                    Số đề xuất cải thiện : ${suggestionsForImprovement}
+                    Số phản hồi tích cực: ${positiveFeedback}`);
+                break;
+                
+                default:
+                    alert("Lựa chọn không phù hợp. Vui lòng nhập lại");
+                    break;
+            }
+        } while (choice!=="không");
+    </script>
+</body>
+</html>
