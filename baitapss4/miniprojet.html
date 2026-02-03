@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mini-Project</h1>
+    <script>
+        let account;
+         let password;
+        let checkPassword=0;
+        let choice;
+        let isLogin=false;
+        while(checkPassword<3){
+            account=prompt("Nhập tên tài khoản");
+            password = prompt("Nhập mật khẩu");
+            checkPassword++;
+            
+            if (password==="12345"&& account==="admin") {
+                alert(`Đăng nhập thành công! `);
+                isLogin=true;
+                break;
+            } else {
+                let check;
+                check = 3-checkPassword;
+                alert(`Đăng nhập không thành công!Bạn còn ${check} lần đăng nhập`); 
+                
+            } 
+        }
+
+         if (!isLogin) {
+            alert("Tài khoản đã bị khóa!");
+         } else{
+            do{
+                choice=+prompt(`
+            --- MENU CHỨC NĂNG---
+            1. Phân loại mã số sách (Số nguyên chẵn/lẻ).
+            2. Thiết kế bản đồ kho sách (Dạng lưới).
+            3. Dự toán phí bảo trì sách theo năm.
+            4. Tìm mã sốsách may mắn (Số nguyên tố/Số đặc biệt).
+            5. Thoát.`);
+            
+            switch (choice) {
+                case 1:{
+                     let totalBookCode=0;
+                    let evenNumber=0;
+                    let oddNumber=0;
+                    let bookCode;
+                     while (true){
+                        bookCode = +prompt("Nhập chuỗi mã sách dạng số (nhập 0 để dừng lại)");
+                        
+                        if (!Number.isInteger(bookCode)) {
+                            alert("Mã sách không hợp lệ.");
+                            continue;
+                        }
+                        if (bookCode===0) {
+                            break;
+                        }
+                        totalBookCode++;
+
+                        if (bookCode%2===0) {
+                        evenNumber++;
+                        }else{
+                            oddNumber++;
+                        }
+
+                    }
+                        alert("Kết thúc chức năng nhập.");
+                        console.log(`
+                        Tổng số mã sách đã nhập: ${totalBookCode}
+                        Mã số chăn :${evenNumber}
+                        Mã số lẻ: ${oddNumber}`);    
+                break;
+                }
+                   
+
+                case 2:{
+                     let row=+prompt(`Nhập số hàng`);
+                    let col = +prompt(`Nhập số cột`);
+                     while (isNaN(row) || isNaN(col) || row <= 0 || col <= 0) {
+                        alert("Số hàng và cột phải là số dương!");
+                         row=+prompt(`Nhập số hàng`);
+                        col = +prompt(`Nhập số cột`);
+                     
+                    }
+
+                    for(let i=1;i<=row;i++){
+                        let str="";
+                        for(let j=1;j<=col;j++){
+                             str+=`[${i} ${j}]`;
+                            if(i===j){
+                                str+=`Ưu tiên`;
+                            } 
+                        }
+                        console.log(str);
+                    }
+                    break;
+                }
+                   
+                case 3:{
+                     let quantity = Number(prompt("Nhập số lượng sách hiện có:"));
+                    let currentCostPerBook = Number(prompt("Nhập phí bảo trì cho 1 cuốn (VNĐ):"));
+                    let yearsMaintenance = Number(prompt("Nhập số năm dự toán:"));
+
+                    while (isNaN(quantity) || isNaN(currentCostPerBook) || isNaN(yearsMaintenance)) {
+                        alert("Dữ liệu nhập vào phải là số!");
+                        quantity = Number(prompt("Nhập số lượng sách hiện có:"));
+                        currentCostPerBook = Number(prompt("Nhập phí bảo trì cho 1 cuốn (VNĐ):"));
+                        yearsMaintenance= Number(prompt("Nhập số năm dự toán:"));
+                    }
+
+                    let totalCost=0;
+                    let year=1;
+                    for (let i = 1; i <= yearsMaintenance; i++){
+                        totalCost=quantity*currentCostPerBook;
+                        console.log(`Năm ${year} : ${totalCost} `);
+                        year++;
+                        currentCostPerBook=currentCostPerBook*1.1;
+                    }
+                    break;
+                
+                }
+                
+                case 4:{
+                    let n = +prompt("Nhập số giới hạn N để tìm mã may mắn:");
+                        while (isNaN(n) || n <= 0) {
+                             n = +prompt("N phải là số dương. Nhập lại:");
+                        }
+                    let countLucky=0;
+                    let listLucky="";
+                    for (let i = 1; i <= n; i++) {
+                            if (i % 3 === 0 && i % 5 !== 0) {
+                                countLucky++;
+                                listLucky += i + " ";     
+                            }
+                        }
+                    if (countLucky > 0) {
+                            console.log(`Danh sách mã may mắn: ${listLucky}`);
+                            console.log(`Tổng cộng có: ${countLucky} mã.`);
+                            alert(`Tìm thấy ${countLucky} mã may mắn (Xem chi tiết trong Console)`);
+                        } else {
+                            console.log("Không tìm thấy mã nào thỏa mãn.");
+                            alert("Không tìm thấy mã nào thỏa mãn.");
+                        }
+                    break;
+                }
+                case 5:{
+                    alert("Hệ thống đang đăng xuất... Hẹn gặp lại!");
+                    break;
+                }
+                default:
+                    alert("Lựa chọn không hợp lệ!");
+            }
+         } while(choice!==5);
+        }
+        
+        
+    </script>
+</body>
+</html>
