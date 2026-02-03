@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let bookId=[];
+        let bookName=[];
+        let bookCategory=[];
+        let inventoryQuantity=[];
+        
+        let quantityBook=+prompt(`Có bao nhiêu loại sách cần kiểm tra tình trạng hôm nay?`);
+
+        while (quantityBook<=0||isNaN(quantityBook)) {
+            alert("Số sách cần kiểm tra không hợp lệ");
+            quantityBook=+prompt(`Nhập lại số loại sách cần kiểm tra.`);
+        }
+
+    </script>
+</body>
+</html>

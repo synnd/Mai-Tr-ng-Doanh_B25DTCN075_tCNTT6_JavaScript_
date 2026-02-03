@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>BTTH</h1>
+    <body>
+        <script>
+        let books = ["Nha Gia Kim", "Dac Nhan Tam", "Tuan Lam Viec 4 Gio"];
+     
+        let choice;
+
+        do {
+            choice = prompt(`
+        === QUẢN LÝ THƯ VIỆN 4.0 ===
+        1. Xem danh sách
+        2. Thêm sách
+        3. Mượn sách (Xóa)
+        4. Cập nhật tên sách
+        5. Sắp xếp A-Z
+        0. Thoát
+
+        Nhập lựa chọn của bạn:
+            `);
+
+    switch (choice) {
+        case "1":
+            for(let i=0;i<books.length;i++){
+                console.log(`${i+1} ${books[i]}`);
+            }
+            break;
+
+        case "2":
+            let newBook=prompt(`Nhập tên sách mới`);
+            books.push(newBook);
+            break;
+
+        case "3":
+            
+            break;
+
+        case "4":
+          
+            break;
+
+        case "5":
+            
+            break;
+
+        case "0":
+            alert("Thoát chương trình");
+            break;
+
+        default:
+            alert("Lựa chọn không hợp lệ, vui lòng nhập lại!");
+    }
+
+} while (choice !== "0");
+ 
+        </script>
+</body>
+</html>
