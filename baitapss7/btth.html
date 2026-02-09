@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài tập tông hợp</h1>
+    <script>
+        let namePlayer=[];
+        let goals=[];
+        function addPlayer(name,goal) {
+            namePlayer.push(name);
+            goals.push(goal);
+            console.log(`Đã thêm cầu thủ ${name} - Số bàn thắng ${goal}`);
+        }
+        function showSquad(name,goal) {
+            for (let i = 0; i < namePlayer.length; i++) {
+                console.log(`${i+1} ${namePlayer[i] - goals[i]}`);
+            }
+        }
+
+        let totalGoal=function getTotalGoals () {
+            let total=0;
+            if(goals.length===0){
+                console.log(`Mảng rỗng`);
+                return;
+            } else{
+                for(let i=0;i<namePlayer.length;i++){
+                    total+=goals[i];
+                    return total;
+                }
+            } 
+        }
+
+        function findMostGoals(goalsArray){
+            let maxGoal=goals[0];
+             if(goals.length===0){
+                console.log(`Mảng rỗng`);
+                return;
+            } else{
+                 for(let i=0;i<namePlayer.length;i++){
+                    if(goals[i]>maxGoal){
+                        maxGoal=goals[i];
+                    }
+                 }
+            }
+           
+        }
+    </script>
+</body>
+</html>

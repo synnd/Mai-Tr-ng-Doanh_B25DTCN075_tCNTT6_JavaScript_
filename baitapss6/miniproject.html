@@ -9,7 +9,31 @@
     <script>
         let choice;
         let libraries = ["Toán", "Văn", "Anh"];
-    do {
+        let account;
+        let password;
+        let checkPassword=0;
+        let isLogin=false;
+        while(checkPassword<3){
+            account=prompt("Nhập tên tài khoản");
+            password = prompt("Nhập mật khẩu");
+            checkPassword++;
+            
+            if (password==="12345"&& account==="admin") {
+                alert(`Đăng nhập thành công! `);
+                isLogin=true;
+                break;
+            } else {
+                let check;
+                check = 3-checkPassword;
+                alert(`Đăng nhập không thành công!Bạn còn ${check} lần đăng nhập`); 
+                
+            } 
+        }
+
+         if (!isLogin) {
+            alert("Tài khoản đã bị khóa!");
+         } else{
+            do {
         choice = +prompt(`
             === QUẢN LÝ THƯ VIỆN 4.0 ===
             1. Nhập thêm lô sách mới
@@ -29,8 +53,12 @@
             switch (choice) {
                 case 1:
                     let book=prompt(`Nhập tên các cuốn sách(Cách nhau bới dấu ",")`);
+                   
                     if (book) {
                         let newBook=book.split(",");
+                        for(let i=0;i<newBook.length;i++){
+                            newBook[i]=newBook[i].trim();
+                        }
                         libraries=libraries.concat(newBook);
                     }
                     break;
@@ -51,7 +79,6 @@
                         console.log(`Sách "${searchNameBook}" được tìm tại vị trí ${foundIndex}`);
                     } else{
                         console.log(`Không tìm thấy sách "${searchNameBook} trong kho."`);
-                        
                     }
                     break;
 
@@ -93,7 +120,7 @@
             }
 
         } while (choice !==7);
-
+    }
 
             </script>
         </body>

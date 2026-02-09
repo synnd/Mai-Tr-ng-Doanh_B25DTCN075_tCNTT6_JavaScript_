@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 2</h1>
+    <script>
+        let playerId=["P001","P002","P003","P004","P005"];
+        let playerName=[
+            "Nguyễn Văn A",
+            "Trần Thị B",
+            "Lê Thị C",
+            "Phạm Văn D",
+            "Hoàng Thị E",
+        ];
+        let playerJerseyNumber=[10,7,8,9,11];
+        while (true) {
+            let playerUpdate=prompt("Nhập mã cầu thủ cần cập nhật");
+            while (playerUpdate===""|| playerUpdate===null) {
+                alert("Mã cầu thủ không hợp lệ");
+                playerUpdate=prompt("Nhập lại mã cầu thủ(ví dụ: P001)");
+            }
+            playerUpdate=playerUpdate.toUpperCase();
+            let indexPlayer = playerId.indexOf(playerUpdate);
+
+            let newNamePlayer=prompt("Nhập tên cầu thủ mới");
+                while (newNamePlayer===""||newNamePlayer===null) {
+                    alert("Tên mới không được để trống");
+                    newNamePlayer=prompt("Nhập lại tên mới cho cầu thủ");
+                }
+            let newJersey=+prompt("Nhập số aaso mới(1-99)");
+                while (newJersey>99||newJersey<1||newJersey===null||isNaN(newJersey)) {
+                    alert("Số áo cầu thủ không hợp lệ");
+                    newJersey=+prompt("Nhập lại số áo mới ");
+                }
+            let result=updatePlayerNameAndJersey(playerUpdate,newNamePlayer,newJersey);
+            if (result) {
+                alert("Cập nhật cầu thủ thành công!");
+                printTeamRoster();
+                break;
+            } else {
+                alert("Không tìm thấy cầu thủ với mã đã nhập!");
+        }
+
+    }
+        
+        function printTeamRoster() {
+            console.log("Danh sách cầu thủ:");
+            for (let i = 0; i < playerId.length; i++) {
+                console.log(`${i + 1}. ${playerId[i]} - ${playerName[i]} - ${playerJerseyNumber[i]}`);
+            }
+        }
+
+         function updatePlayerNameAndJersey(id, newName, newJerseyNumber) {
+            let index = playerId.indexOf(id);
+            if (index === -1) {
+                return false; 
+            }
+            playerName[index] = newName;
+            playerJerseyNumber[index] = newJerseyNumber;
+            return true; 
+        }
+    </script>
+</body>
+</html>

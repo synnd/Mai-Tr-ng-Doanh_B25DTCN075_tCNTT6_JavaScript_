@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 6</h1>
+    <script>
+        let players = [
+            "P001-Nguyễm Văn A-Thủ môn",
+            "P002-Nguyễm Văn B-Hậu vệ",
+            "P003-Nguyễm Văn C-Hậu vệ",
+            "P004-Nguyễm Văn D-Tiền đạo",
+            "P005-Nguyễm Văn E-Tiền đạo",
+            "P006-Nguyễm Văn F-Tiền đạo",
+            "P007-Nguyễm Văn G-Hậu vệ",
+            "P008-Nguyễm Văn H-Thủ môn"
+        ];
+        function getShortestPlayerName() {
+            let shortestName = "";
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                let name = parts[1];
+
+                if (shortestName === "" || name.length < shortestName.length) {
+                    shortestName = name;
+                }
+            }
+            return shortestName;
+        }
+        console.log("Cầu thủ có tên ngắn nhất:", getShortestPlayerName());
+        function countPlayersWithPositionLengthGreaterThan(length) {
+            let count = 0;
+
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                let position = parts[2];
+
+                if (position.length > length) {
+                    count++;
+                }
+            }
+            return count;
+        }
+        console.log("Số cầu thủ có tên vị trí dài hơn 7 ký tự:", countPlayersWithPositionLengthGreaterThan(7));
+    </script>
+</body>
+</html>

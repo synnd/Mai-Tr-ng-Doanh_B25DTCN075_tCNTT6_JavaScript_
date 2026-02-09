@@ -11,13 +11,80 @@
         let bookName=[];
         let bookCategory=[];
         let inventoryQuantity=[];
-        
-        let quantityBook=+prompt(`Có bao nhiêu loại sách cần kiểm tra tình trạng hôm nay?`);
+
+        let quantityBook=+prompt(`Có bao nhiêu loại sách cần nhập thông tin hôm nay?`);
 
         while (quantityBook<=0||isNaN(quantityBook)) {
             alert("Số sách cần kiểm tra không hợp lệ");
             quantityBook=+prompt(`Nhập lại số loại sách cần kiểm tra.`);
         }
+
+        for(let i=0;i<quantityBook;i++){
+            let newBookId=prompt(`Nhập mã sách thứ ${i+1}`);
+            while(newBookId===""||newBookId===null){
+                alert(`Mã sách không hợp lệ. Nhập lại mã sách`);
+                newBookId=prompt(`Nhập lại mã sách ${i+1}`);
+            }
+            while(bookId.includes(newBookId)){
+                alert("Mã sách đã tồn tại");
+                newBookId=prompt(`Nhập lại mã sách ${i+1}`);
+            }
+            bookId.push(newBookId);
+
+            let nameBook=prompt(`Nhập tên sách thứ ${i+1}`);
+            while (nameBook===""|| nameBook===null) {
+                alert(`Tên sách không đc để trống.`);
+                nameBook=prompt(`Nhập lại tên sách`);
+            }
+            bookName.push(nameBook);
+
+            let category=prompt(`Nhập các thể loại, các nhau bởi dấu ","`);
+            while (category===""|| category===null) {
+                alert(`Tên thể không được để trống`);
+                category=prompt(`Nhập lại tên các thể loại(cách nhau bởi dấu",")`);
+            }
+            bookCategory.push(category);
+
+            let inventory=+prompt(`Nhập số lượng tồn kho sách thứ ${i+1} `);
+            while (inventory<0||isNaN(inventory)) {
+                alert(`Số lượng tồn kho  không hợp lệ `);
+                inventory=+prompt(`Nhập lại số lượng tồn kho`);
+            }
+            inventoryQuantity.push(inventory);
+        }
+
+        let countProgramming = 0;  
+        let  jsWeb=[];     
+        let minQuantity=inventoryQuantity[0];
+        let indexMinInventoty=0;
+        for(let i=0;i<quantityBook;i++){
+            let currentCate = bookCategory[i].toLowerCase();
+            if(currentCate.includes("lập trình")){
+                countProgramming++;
+            }
+
+            if (currentCate.includes("javascript")&& currentCate.includes("web")) {
+                jsWeb.push(bookId[i]);
+            }
+            if (inventoryQuantity[i]<minQuantity) {
+                minQuantity=inventoryQuantity[i];
+                indexMinInventoty=i;
+            }
+
+        } 
+        console.log(`
+        Tổng số sách thuộc thể loại 'Lập trình': ${countProgramming}`);
+        if (jsWeb.length === 0) {
+            console.log(`Không có mã sách nào thuộc cả 'JavaScript' và 'Web'`);
+        } else {
+            console.log(`Danh sách mã sách thuộc cả hai thể loại 'JavaScript' và 'Web': ${jsWeb.join(", ")}`);
+        }
+        console.log(`Loại sách có số lượng tồn kho thấp nhất: 
+        Mã sách: ${bookId[indexMinInventoty]}
+        Tên sách: ${bookName[indexMinInventoty]}
+        Tồn kho: ${inventoryQuantity[indexMinInventoty]});`);
+        
+        
 
     </script>
 </body>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 4</h1>
+    <script>
+        let players = [
+            "P001-Nguyễm Văn A-Thủ môn",
+            "P002-Nguyễm Văn B-Hậu vệ",
+            "P003-Nguyễm Văn C-Hậu vệ",
+            "P004-Nguyễm Văn D-Tiền đạo",
+            "P005-Nguyễm Văn E-Tiền đạo",
+            "P006-Nguyễm Văn F-Tiền đạo",
+            "P007-Nguyễm Văn G-Hậu vệ",
+            "P008-Nguyễm Văn H-Thủ môn",
+        ];
+        // in
+        function printTeamRoster() {
+            console.log("Danh sách cầu thủ:");
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                console.log(
+                    `${i + 1}. ${parts[0]} | ${parts[1]} | ${parts[2]}`
+                );
+            }
+        }
+        // thủ mon
+        function hasGoalkeeper() {
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                if (parts[2] === "Thủ môn") {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function countPlayerByPosition(players) {
+            let count = {
+                "Thủ môn": 0,
+                "Hậu vệ": 0,
+                "Tiền vệ": 0,
+                "Tiền đạo": 0
+            };
+
+            for (let i = 0; i < players.length; i++) {
+                // Tách chuỗi 
+                let parts = players[i].split("-");
+                let position = parts[2];
+
+                if (position === "Thủ môn") {
+                    count["Thủ môn"]++;
+                } else if (position === "Hậu vệ") {
+                    count["Hậu vệ"]++;
+                } else if (position === "Tiền vệ") {
+                    count["Tiền vệ"]++;
+                } else if (position === "Tiền đạo") {
+                    count["Tiền đạo"]++;
+                }
+            }
+
+            return count;
+        }
+
+        printTeamRoster();
+
+        let countResult = countPlayerByPostion(players);
+        console.log("Số lượng cầu thủ theo vị trí:", countResult);
+        console.log("Đội có thủ môn không?", hasGoalkeeper());
+
+    </script>
+</body>
+</html>

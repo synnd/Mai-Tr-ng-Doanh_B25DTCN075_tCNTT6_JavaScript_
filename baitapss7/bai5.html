@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 5</h1>
+    <script>
+        let players = [
+            "P001-Nguyễm Văn A-Thủ môn",
+            "P002-Nguyễm Văn B-Hậu vệ",
+            "P003-Nguyễm Văn C-Hậu vệ",
+            "P004-Nguyễm Văn D-Tiền đạo",
+            "P005-Nguyễm Văn E-Tiền đạo",
+            "P006-Nguyễm Văn F-Tiền đạo",
+            "P007-Nguyễm Văn G-Hậu vệ",
+            "P008-Nguyễm Văn H-Thủ môn"
+        ];
+        function getAllPositions() {
+            let positions = [];
+
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                let position = parts[2];
+
+                if (!positions.includes(position)) {
+                    positions.push(position);
+                }
+            }
+            return positions;
+        }
+        
+        function findPlayersWithLongestName() {
+            let longestName = "";
+
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                let name = parts[1];
+
+                if (name.length > longestName.length) {
+                    longestName = name;
+                }
+            }
+            return longestName;
+        }
+
+        function countPlayersStartingWithLetter(letter) {
+            let count = 0;
+            let searchLetter = letter.toLowerCase();
+
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                let name = parts[1].toLowerCase();
+
+                if (name.startsWith(searchLetter)) {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+        console.log("Các vị trí trong đội:", getAllPositions());
+        console.log("Tên cầu thủ dài nhất:", findPlayersWithLongestName());
+        let letter = prompt("Nhập chữ cái để đếm tên cầu thủ bắt đầu bằng chữ đó:");
+        while (letter === "" || letter === null) {
+            alert("Bạn phải nhập một chữ cái!");
+            letter = prompt("Nhập lại chữ cái:");
+        }
+        let result = countPlayersStartingWithLetter(letter);
+        console.log( `Số cầu thủ có tên bắt đầu bằng chữ "${letter}": ${result}` );
+    </script>
+</body>
+</html>

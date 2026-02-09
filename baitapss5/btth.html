@@ -39,15 +39,38 @@
             break;
 
         case "3":
-            
+            let borrowBook=prompt(`Nhập tên sách muốn mượn`);
+            let borrowIndex=books.indexOf(borrowBook);
+            for(let i=0;i<books.length;i++){
+                if(borrow[i]===borrowBook){
+                    books.splice(i,1);
+                    console.log(`Đã cho mượn sách ${borrowBook}`);
+                } else{
+                    console.log(`Không có sách trong kho`);
+                }
+            }
+           
             break;
 
         case "4":
-          
+            let oldBoook=prompt("Nhập tên sách muốn sửaa");
+            let oldIndex=books.indexOf(oldBoook);
+            if(oldIndex!==-1){
+                // books[oldIndex]=prompt("Nhập tên sách mới");
+                let newBook=prompt("Nhập tên sách mới")
+                books.splice(oldIndex,1,newBook);
+            } else{
+                console.log("Không tìm thấy sách");
+                
+            }         
             break;
 
         case "5":
-            
+                books.sort();
+                // books.sort(functions(a,b) {return a-b;})
+                for(let i=0;i<books.length;i++){
+                    console.log(`${books[i]}`);
+                }
             break;
 
         case "0":
@@ -60,6 +83,6 @@
 
 } while (choice !== "0");
  
-        </script>
+    </script>
 </body>
 </html>
