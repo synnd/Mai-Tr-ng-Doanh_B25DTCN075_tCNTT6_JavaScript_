@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const players = [
+            "Messi - Forward",
+            "Ronaldo - Forward",
+            "Neymar - Forward",
+            "De Bruyne - Midfielder",
+            "Kante - Midfielder",
+            "Van Dijk - Defender",
+            "Alisson - Goalkeeper"
+        ];
+        // function getReversedNames(players){
+        //     return players.map(player => player.split(" - ")[0]).reverse();//cắt thành mảng, lấy phần tử đầu tiên
+        // };
+        // //         function getReversedNames(players) {
+        // //     return players.map(function(player) {
+        // //             return player.split(" - ")[0];
+        // //         })
+        // //         .reverse(); // đảo ngược mảng mới
+        // // }
+
+        // console.log(getReversedNames(players));
+
+    let getReverseName = players.map(player => player.split(" - ")[0]).reverse();
+        console.log(getReverseName);
+         
+        
+
+    </script>
+</body>
+</html>

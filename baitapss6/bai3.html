@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let numbers=[];
+        let n=+prompt("Nhập số phần tử của mảng");
+        let count=0;
+        while (isNaN(n)) {
+            alert("Hãy nhập số nguyên");
+            n=+prompt("Nhập số phần tử mảng")
+        }
+        if (n===0) {
+            alert("Mảng không có phần tử");
+        } else if(n<0) {
+            alert("Số phần tử không hợp lệ")
+        } else{
+            for (let i=0;i<n;i++){
+                let number=+prompt(`Số thứ ${i+1}`);
+                numbers.push(number);
+            }
+            for (let i = 0; i < numbers.length; i++) {
+                console.log(`${numbers[i]}`);
+                
+            }
+            for(let i=0;i<numbers.length;i++){
+                if(numbers[i]<0){
+                    count++;
+                }
+            }
+            console.log(`Có ${count} số âm trong mảng`);
+        }
+        
+
+    </script>
+</body>
+</html>

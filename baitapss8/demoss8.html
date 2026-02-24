@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let students =["An", "Hiếu", "Hương", "Ngọc","Linh"];
+        let scores= [8,9,7,8,9];
+        // forEach
+                //students.forEach((element,index,arr)=>{})
+        students.forEach(function(element,index,arr){
+            console.log("giá trị phần tử", element);
+            // console.log("Chỉ số phần từ", index);
+            // console.log("Mảng ban đầu", arr);
+        });
+
+        // map
+        let newScores=scores.map((element,index)=>element*2);
+        console.log(newScores);
+        
+        // filter
+        let temp=students.filter((element,index)=>element.includes("n"));
+        let goodScores=scores.filter((element,index)=>element>=9);
+        console.log(goodScores);
+        console.log(temp);
+        // every , some
+        let check= scores.every(element=>element>=0);
+        console.log(check);
+        let check2 = scores.some(element=>element<0);
+        console.log(check2);
+        // find & findindex
+        let findStudent = students.find((element)=>element==="an");
+        console.log(findStudent);
+        let findIndexStudent = students.findIndex((element)=>element==="An");
+        console.log(findIndexStudent);
+        //reduce
+        let totalScores= scores.reduce((accumulative,element,index)=>{
+            // accumulative+=element;
+            // console.log("Gia tri tich luy sau phan tu thu",index);
+            // console.log(accumulative);
+            return accumulative + element;
+        },0)
+        console.log(totalScores);
+        
+    </script>
+</body>
+</html>

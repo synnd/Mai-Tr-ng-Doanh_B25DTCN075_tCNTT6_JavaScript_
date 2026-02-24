@@ -10,6 +10,53 @@
     <script>
         let namePlayer=[];
         let goals=[];
+        let choice;
+        do {
+            choice=+prompt(`
+            MENU QUẢN LÍ ĐỘI BÓNG
+            1. Nhập cầu thủ
+            2. Xem danh sách
+            3. Tổng bàn thắng
+            4. Xem vua phá lưới
+            0. Thoát`);
+            while (isNaN(choice)) {
+                alert("Lựa chọn không hợp lệ");
+                choice=+prompt(`Nhập lại lựa chọn`);
+            }
+
+            switch (choice) {
+                case 1:
+                    let name=prompt("Nhập tên cầu thủ");
+                    while (name===""|| name===null) {
+                        alert("Tên cầu thủ không đc để trống");
+                        name=prompt(`Nhập lại tên cầu thủ`);
+                    }
+                    let goal=+prompt(`Nhập số bàn thắng`);
+                    while (goal<0|| isNaN(goal)) {
+                        alert("Số bàn thắng không hợp lệ");
+                        goal=+prompt(`Nhập lại số bàn thắng`);
+                    }
+                    addPlayer(name,goal);
+                    break;
+                case 2:
+                    showSquad();
+                    break;
+                case 3:
+                    getTotalGoals();
+                    break;
+                case 4:
+                    findMostGoals();
+                    break;
+                case 0:
+                    alert("Thoát chương trình");
+                    break;
+            
+                default:
+                    alert("Lựa chọn không hợp lệ");
+                    break;
+            }
+        } while (choice!==0);
+
         function addPlayer(name,goal) {
             namePlayer.push(name);
             goals.push(goal);
@@ -17,11 +64,11 @@
         }
         function showSquad(name,goal) {
             for (let i = 0; i < namePlayer.length; i++) {
-                console.log(`${i+1} ${namePlayer[i] - goals[i]}`);
+                console.log(`${i+1}. ${namePlayer[i]} - ${goals[i]} bàn`);
             }
         }
 
-        let totalGoal=function getTotalGoals () {
+        function getTotalGoals () {
             let total=0;
             if(goals.length===0){
                 console.log(`Mảng rỗng`);
@@ -29,8 +76,9 @@
             } else{
                 for(let i=0;i<namePlayer.length;i++){
                     total+=goals[i];
-                    return total;
                 }
+            console.log("Tổng bàn thắng:", total);
+                
             } 
         }
 
@@ -45,6 +93,7 @@
                         maxGoal=goals[i];
                     }
                  }
+                console.log(`Vua phá lưới: ${maxGoal}`)
             }
            
         }
