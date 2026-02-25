@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 2</h1>
+    <script>
+        const player ={
+            name: "Bruno Fernandes",
+            position : "Midfielder",
+            goal: 5,
+            assists: 13,
+            matchesPlayed: 27,
+        };
+
+        function addPerformanceScore() {
+            let performancePerMatch=(player.goal+player.assists)/player.matchesPlayed;
+            let isKeyPlayer=true;
+            if(performancePerMatch>=1){
+                isKeyPlayer=true;
+            } else{
+                isKeyPlayer=false;
+            }
+            player.performancePerMatch=performancePerMatch;
+            player.isKeyPlayer=isKeyPlayer;
+            console.log(player);
+            
+        }
+        addPerformanceScore();
+
+    </script>
+</body>
+</html>

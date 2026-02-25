@@ -56,7 +56,7 @@
         let premiumNames=names.filter((element,index)=> prices[index]>500);
         console.log("Danh sách sản phẩm cao cấp");
         if (premiumNames.length>0) {
-            premiumNames.forEach(element=>console.log(`${element}`))
+            premiumNames.forEach((element,index)=>console.log(`${element}  Gía: ${prices[index]}`));
         } else{
             console.log("Không có sản phẩm thỏa mãn");
         }

@@ -17,8 +17,52 @@
             "Alisson - Goalkeeper - 0 - 1 - 37",
             ];
             
-        function  reportByPosition (minGoals,players){
-           
+        function reportByPosition(players) {
+
+            console.log("BÁO CÁO HIỆU SUẤT THEO VỊ TRÍ\n");
+
+            const positions = ["Forward", "Midfielder", "Defender", "Goalkeeper"];
+
+            let totalTeamGoals = 0;
+
+            positions.forEach(position => {
+
+                // Lọc cầu thủ theo vị trí
+                const filtered = players.filter(p => p.includes(position));
+
+                if (filtered.length === 0) return;
+
+                // Tính toán các chỉ số
+                const totalGoals = filtered
+                    .map(p => +p.split(" - ")[2])
+                    .reduce((sum, g) => sum + g, 0);
+
+                const totalAssists = filtered
+                    .map(p => +p.split(" - ")[3])
+                    .reduce((sum, a) => sum + a, 0);
+
+                const totalMatches = filtered
+                    .map(p => +p.split(" - ")[4])
+                    .reduce((sum, m) => sum + m, 0);
+
+                const totalPerformance = totalGoals + totalAssists;
+
+                const average = (totalPerformance / totalMatches).toFixed(2);
+
+                totalTeamGoals += totalGoals;
+
+                // In báo cáo
+                console.log(position + ":\n");
+                console.log("- Số cầu thủ:", filtered.length);
+                console.log("- Tổng bàn thắng:", totalGoals);
+                console.log("- Tổng kiến tạo:", totalAssists);
+                console.log("- Tổng số trận:", totalMatches);
+                console.log("- Trung bình hiệu suất/trận:", average);
+                console.log("\n");
+            });
+
+                console.log("------------------------");
+                console.log("Tổng bàn thắng toàn đội :", totalTeamGoals);
         }
     </script>
 </body>

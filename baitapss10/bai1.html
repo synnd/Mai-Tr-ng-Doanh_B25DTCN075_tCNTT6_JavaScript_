@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 1</h1>
+    <script>
+        const player ={
+            name: "Bruno Fernandes",
+            position : "Midfielder",
+            age: 31,
+            goal: 5,
+            assists: 13,
+        }
+        function showPlayerInfo(player){
+            console.log(`Tên: ${player.name}`);
+            console.log(`Vị trí: ${player.position}`);
+            console.log(`Tuổi: ${player.age}`);
+            console.log(`Bàn thắng mùa này: ${player.goal}`);
+            console.log(`Kiến tạo mùa này: ${player.assists}`);
+            console.log(`Tổng đóng góp: ${player.assists+player.goal}`);
+        }
+        showPlayerInfo(player);
+    </script>
+</body>
+</html>
