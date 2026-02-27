@@ -20,9 +20,10 @@
         function getFilteredTotalGoals(minGoals, players){
             let playerGoal= players.filter((ele,index)=> ele.goals>minGoals);
             console.log("Danh sách cầu thủ đạt yêu cầu");
-            
-            console.log(playerGoal);
-            
+            playerGoal.forEach(players => {
+                console.log(`Tên: ${players.name} - Bàn thắng : ${players.goals}` );
+                
+            });            
             let totalGoal=playerGoal.reduce((acc,cur)=> acc += cur.goals,0);
             console.log(`Tổng số bàn thắng các cầu thủ có số bàn lớn hơn ${minGoals}: ${totalGoal}`);
             

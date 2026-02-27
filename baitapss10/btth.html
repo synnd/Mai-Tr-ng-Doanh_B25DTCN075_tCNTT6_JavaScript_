@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>BTTh</h1>
+    <script>
+        let squad = [
+
+    { id: 1, name: "Nguyen Van A", goals: 10, position: "FW" },
+
+    { id: 2, name: "Tran Van B", goals: 5,  position: "MF" },
+
+    { id: 3, name: "Le Van C",   goals: 0,  position: "DF" },
+
+    { id: 4, name: "Pham Van D", goals: 12, position: "FW" },
+
+    { id: 5, name: "Dang Van E", goals: 0,  position: "GK" }
+
+];
+        let choice;
+        let nextId =6;
+        do {
+            choice=+prompt(`
+            1. Hiển thị danh sách đội bóng
+            2. Thêm cầu thủ mới
+            3. Tìm cầu thủ theo ID
+            4. Cập nhật thành tích
+            5. Chuyển nhượng cầu thủ
+            0. Thoát chương trình`);
+            switch (choice) {
+                case 1:
+                    showPlayer();
+                    break;
+                case 2:
+                    createPlayer();
+                    break;
+                case 3:
+                        searchPlayer();
+                        break;
+                case 4:
+                        updateId();
+                        break;
+                case 5:
+                        delPlayer();
+                        break;
+                case 0:
+                        alert("Thoát chương trình!")
+                        break;
+                
+                default:
+                    break;
+            }
+        } while (choice !==0);
+
+        function showPlayer() {
+            let showPlayer = squad.forEach(ele=>{
+                console.log(`Mã ${ele.id} - Tên:${ele.name} - Vị trí ${ele.position} - Bàn thắng ${ele.goals}`);
+                   
+            })
+        }
+        function createPlayer() {
+            let name=prompt("Nhập tên cầu thủ mới");
+            let goals=+prompt("Nhập số bàn thắng");
+            let position=prompt("Nhập vị trí cầu thủ");
+            let newPlayer={id: nextId++,name,goals,position};
+            console.log("Mảng sau thêm là");
+            squad.push(newPlayer);
+            console.log(squad);
+        }
+
+        function searchPlayer(){
+            let inputId= +prompt("Nhập ID cầu thủ cần xem");
+            let findId= squad.find((ele=>ele.id===inputId));
+            if (findId) {
+                console.log(findId);
+            } else {
+                console.log("Không tìm thấy");
+                
+            }
+        }
+
+        function updateId(){
+            let inputId=+prompt("Nhập ID cầu thủ vừa ghi bàn");
+            let findId=squad.findIndex((ele)=>ele.id===inputId);
+            if (findId!==-1) {
+                let newGoal=squad[findId].goals= squad[findId].goals +1;
+                console.log(`Đã cập nhật bàn thắng cho cầu thủ ${squad[findId].name} thành ${newGoal}`);
+                console.log(squad[findId]);
+            } else {
+                console.log("Không tìm thấy cầu thủ");
+                
+            }
+        }
+
+        function delPlayer() {
+            let inputId = +prompt("Nhập ID cầu thủ cần xóa hỏi đội");
+            let findId=squad.findIndex(ele=>ele.id===inputId);
+
+            if (findId!==-1) {
+                console.log("Mảng sau khi xóa cầu thủ ",squad[findId].name);
+                
+                squad.splice(findId,1);
+                console.log(squad);
+                
+            } else {
+                console.log(("Không tìm thấy cầu thủ"));
+                
+            }
+        }
+    </script>
+</body>
+</html>

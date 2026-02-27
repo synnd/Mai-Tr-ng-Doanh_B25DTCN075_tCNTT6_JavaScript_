@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>bài6</h1>
+    <script>
+
+        const players = [
+            { name: "Messi", position: "Forward", age: 36, goals: 25, assists: 15, matches: 34, yellowCards: 2 },
+            { name: "Ronaldo", position: "Forward", age: 39, goals: 30, assists: 10, matches: 38, yellowCards: 4 },
+            { name: "Neymar", position: "Forward", age: 32, goals: 18, assists: 20, matches: 32, yellowCards: 3 },
+            { name: "De Bruyne", position: "Midfielder", age: 33, goals: 8, assists: 25, matches: 35, yellowCards: 1 },
+            { name: "Kante", position: "Midfielder", age: 33, goals: 2, assists: 5, matches: 36, yellowCards: 0 },
+            { name: "Van Dijk", position: "Defender", age: 33, goals: 5, assists: 3, matches: 33, yellowCards: 2 },
+            { name: "Alisson", position: "Goalkeeper", age: 31, goals: 0, assists: 1, matches: 37, yellowCards: 0 },
+            ];
+        function generateRankingReport(minMatches, players) {
+
+    // 1️ Lọc cầu thủ đủ số trận
+    let filtered = players.filter(function(player) {
+        return player.matches >= minMatches;
+    });
+
+    // 2️ Tính chỉ số và tạo mảng mới
+    let calculated = filtered.map(function(player, index) {
+
+        let performanceScore = Number(((player.goals + player.assists) / player.matches).toFixed(2));
+
+        let efficiencyScore = Number(
+            (performanceScore - (player.yellowCards / player.matches) * 10).toFixed(2)
+        );
+
+        return {
+            name: player.name,
+            goals: player.goals,
+            performanceScore: performanceScore,
+            efficiencyScore: efficiencyScore,
+            originalIndex: index   // để giữ thứ tự gốc
+        };
+    });
+
+    // 3️ Sắp xếp nhiều tiêu chí
+    calculated.sort(function(a, b) {
+
+        if (b.efficiencyScore !== a.efficiencyScore) {
+            return b.efficiencyScore - a.efficiencyScore;
+        }
+
+        if (b.performanceScore !== a.performanceScore) {
+            return b.performanceScore - a.performanceScore;
+        }
+
+        if (b.goals !== a.goals) {
+            return b.goals - a.goals;
+        }
+
+        return a.originalIndex - b.originalIndex;
+    });
+
+    // 4️ In báo cáo
+    console.log("XẾP HẠNG ĐỘI BÓNG (từ " + minMatches + " trận trở lên)\n");
+
+    for (let i = 0; i < calculated.length; i++) {
+        console.log(
+            (i + 1) + ". " +
+            calculated[i].name +
+            " - Efficiency: " + calculated[i].efficiencyScore +
+            " | Performance: " + calculated[i].performanceScore +
+            " | Goals: " + calculated[i].goals + "\n"
+        );
+    }
+
+    console.log("Tổng số cầu thủ xếp hạng: " + calculated.length);
+
+    if (calculated.length > 0) {
+        console.log("Cầu thủ xuất sắc nhất: " + calculated[0].name);
+
+        let top3 = calculated.slice(0, 3);
+        let sum = 0;
+
+        for (let i = 0; i < top3.length; i++) {
+            sum += top3[i].efficiencyScore;
+        }
+
+        let avg = (sum / top3.length).toFixed(2);
+        console.log("Trung bình efficiency top 3: " + avg);
+    }
+}
+    generateRankingReport(30,players);
+    </script>
+</body>
+</html>

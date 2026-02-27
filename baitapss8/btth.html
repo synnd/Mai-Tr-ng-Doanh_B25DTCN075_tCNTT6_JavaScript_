@@ -72,15 +72,17 @@
                     
                     break;
                 case 5:
-                    let zeroGoal=squad.some(p=>p[1]===0);
-                    if(zeroGoal){
-                        console.log("Có cầu thủ chưa ghi bàn");
-                    }
-                    let allGoal=squad.every(p=>p[1]>0);
-                    if(allGoal){
-                        console.log("Tất cả cầu thủ đã ghi bàn");
+                    let zeroGoal=squad.some(p=>p[1]===0?"có":"khong");
+                    // if(zeroGoal){
+                    //     console.log("Có cầu thủ chưa ghi bàn");
+                    // }
+                    // let allGoal=squad.every(p=>p[1]>0);
+                    // if(allGoal){
+                    //     console.log("Tất cả cầu thủ đã ghi bàn");
                         
-                    }
+                    // }
+                    console.log(zeroGoal);
+                    
 
                     break;
                 case 0:

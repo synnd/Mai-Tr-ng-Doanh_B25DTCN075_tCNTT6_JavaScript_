@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 5</h1>
+    <script>
+    
+        const teamHistory = [
+        {
+            name: "Messi",
+            position: "Forward",
+            nationality: "Argentina",
+            seasons: {
+            "2022-2023": { matches: 34, goals: 21, assists: 14, yellowCards: 3 },
+            "2023-2024": { matches: 12, goals: 25, assists: 15, yellowCards: 2 }, 
+            "2024-2025": { matches: 28, goals: 18, assists: 12, yellowCards: 1 }
+            }
+        },
+        {
+            name: "Ronaldo",
+            position: "Forward",
+            nationality: "Portugal",
+            seasons: {
+            "2022-2023": { matches: 38, goals: 28, assists: 8, yellowCards: 5 },
+            "2023-2024": { matches: 15, goals: 30, assists: 10, yellowCards: 4 },
+            "2024-2025": { matches: 30, goals: 22, assists: 9, yellowCards: 3 }
+            }
+        }
+        ];
+
+        function generatePlayerSeasonReport(playerName, teamHistory) {
+            let namePlayer = teamHistory.find((element,index) => element.name===playerName);
+            if (namePlayer) {
+                console.log(namePlayer);
+            } else {
+                console.log("Không tìm thấy cầu thủ tên",playerName);
+                return;
+            }
+            let playerSeasons = Object.values(namePlayer.seasons); // tạo mảng dữ liệu các mùa
+            console.log(playerSeasons);
+            
+            let totalMatch=playerSeasons.reduce((acc,cur)=>acc+cur.matches,0);
+            console.log(totalMatch);
+            let totalGoals =playerSeasons.reduce((acc,cur)=>acc+cur.goals,0);
+            console.log(totalGoals);
+            let totalAsssists =playerSeasons.reduce((acc,cur)=>acc+cur.assists,0);
+            console.log(totalAsssists);
+            let totalYellowCard =playerSeasons.reduce((acc,cur)=>acc+cur.yellowCards,0);
+            console.log(totalYellowCard);
+            let averageGoalsPerMatch = (totalGoals/totalMatch).toFixed(2);
+            console.log(averageGoalsPerMatch);
+            let averageAssistsPerMatch= (totalAsssists/totalMatch).toFixed(2);
+            console.log(averageAssistsPerMatch);
+            let bestSeason=playerSeasons.reduce((max,cur)=> cur.goals>max.goals? cur: max);
+            console.log(bestSeason);
+
+            let carrerStats={
+                totalMatch: totalMatch,
+                totalGoals:totalGoals,
+                totalAsssists:totalAsssists,
+                totalYellowCard:totalYellowCard,
+                averageGoalsPerMatch:averageGoalsPerMatch,
+                averageAssistsPerMatch:averageAssistsPerMatch,
+            }
+            let infoPlayer ={
+                name:namePlayer.name,
+                position: namePlayer.position,
+                navigator: namePlayer.nationality,
+                carrerStats:carrerStats,
+                bestSeason:bestSeason,
+            };
+
+            return infoPlayer;
+
+        }
+            console.log(  generatePlayerSeasonReport("Messi", teamHistory)  );
+ </script>
+</body>
+</html>

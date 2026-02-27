@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mini project-Quản lí sinh viên</h1>
+    <script>
+        let students = [
+        { id: 1, name: "Nguyen Van A", age: 20, gpa: 8.2, status: "active" },
+        { id: 2, name: "Tran Thi B", age: 21, gpa: 7.5, status: "active" },
+        { id: 3, name: "Le Van C", age: 18, gpa: 9.5, status: "inactive" },
+        { id: 4, name: "Pham Thi D", age: 22, gpa: 6.8, status: "active" }
+
+    ];
+       let nextId =5;       
+        let choice;
+        do {
+            choice=prompt(`
+            ----STUDENT MANAGEMENT SYSTEM-----
+            1. Create Student
+            2. Read All Students
+            3. Filter Scholarship Candidates 
+            4. Update Student Profile
+            5. Delete Record
+            6. Compliance Verification
+            7. Academic Statistics
+            8. Data Normalization
+            0. EXIT THE PROGRAM`);
+            // kiểm tra nhập liệu
+            if (choice === null) {
+                alert("Thoát chương trình!");
+                break;
+            }
+            choice = Number(choice);
+            if (isNaN(choice) || choice < 0 || choice > 8) {
+                    alert("Plaese enter a number from 0 to 8 ");
+                continue;
+            }
+            
+            switch (choice) {
+                case 1:
+                    createStudent();
+                    break;
+                case 2:
+                    readAllStudents();
+                    break;
+                case 3:
+                    filterScholarshipCandidates();
+                    break;
+                case 4:
+                    updateStudentProfile();
+                    break;
+                case 5:
+                    deleteRecord();
+                    break;
+                case 6:
+                    complianceVerification();
+                    break;
+                case 7:
+                    academicStatistics();
+                    break;
+                case 8:
+                    normalizeData();
+                    break;
+                case 0:
+                    alert("Thoát chương trình");
+                    break;
+    
+            }
+        } while (choice!==0);
+
+        function createStudent() {
+            let name=prompt("Tên sinh viên mới");
+            let age=prompt("Tuổi sinh viên mới");
+            let gpa=+prompt("Gpa sinh viên mới");
+            let status=prompt("Trạng thái sinh viên mới(active/inactive)");
+
+            let newStudent={
+                id:nextId++,
+                name: name,
+                age:age,
+                gpa:gpa,
+                status:status,
+            }
+            students.push(newStudent);
+            alert(`Thêm sinh viên thành công
+            -------------------------------
+            ID: ${newStudent.id} | NAME: ${newStudent.name} | AGE: ${newStudent.age} | GPA: ${newStudent.gpa} | STATUE: ${newStudent.status}`);   
+        }
+
+        function readAllStudents() {
+            if (students.length === 0) {
+                alert("Danh sách sinh viên hiện đang trống!");
+                return;
+            }
+            let result= "-----ALL STUDENT------\n";
+            let totalStudent = 0;
+            let readAllStudent= students.forEach(ele=>{
+                result += (`ID: ${ele.id} | NAME: ${ele.name} | AGE: ${ele.age} | GPA: ${ele.gpa} | STATUE: ${ele.status}`);
+                result+="\n";
+            });
+            result+= "----------------------------------";
+            alert(result);
+        }
+        function filterScholarshipCandidates () {
+            if (students.length === 0) {
+                alert("Danh sách sinh viên hiện đang trống!");
+                return;
+            }
+            let filterGpa = students.filter((ele)=>ele.gpa>=8);
+            if (filterGpa.length === 0) {
+                alert("Không có sinh viên nào đạt đủ điều kiện học bổng (GPA > 8)!");
+                return;
+            }
+            let resultString = `------   cholarship Candidates(GPA>=8.0) ------
+            ------------------------------------------------\n`;
+            filterGpa.forEach(ele => {
+                resultString += `ID: ${ele.id} | NAME: ${ele.name} | AGE: ${ele.age} | GPA: ${ele.gpa} | STATUS: ${ele.status}\n`;
+            });
+            resultString += "------------------------------------------------\n";
+
+            alert(resultString);
+                    
+        }
+
+        function updateStudentProfile() {
+            if (students.length === 0) {
+                alert("Danh sách sinh viên hiện đang trống!");
+                return;
+            }
+            let inputId=+prompt("Nhập ID cần chỉnh sửa");
+            if (inputId<=0||isNaN(inputId)||inputId===null) {
+                alert("ID không hợp lệ");
+                return;
+            }
+
+            let findId=students.find((ele,index)=>ele.id===inputId);
+            if(findId){
+                let info = `
+                Thông tin sinh viên có ID ${inputId}
+                ID: ${findId.id} | Name: ${findId.name} | Age: ${findId.age} | GPA: ${findId.gpa} | Status: ${findId.status}`;
+                alert(info);
+                findId.name = prompt("Nhập tên mới của sinh viên");
+                findId.gpa = +prompt("Nhập GPA");
+                alert("Chỉnh sửa thành công!")
+            } else{
+                alert("Không tồn tại sinh viên có ID ",inputId)
+            }
+
+        }
+
+        function  deleteRecord() {
+            if (students.length === 0) {
+                alert("Danh sách sinh viên hiện đang trống!");
+                return;
+            }
+            let inputId=+prompt("Nhập ID cần xóa");
+            if (inputId<=0||isNaN(inputId)||inputId===null) {
+                alert("ID không hợp lệ");
+                return;
+            }
+            let findId=students.findIndex((ele,index)=>ele.id===inputId);
+            let student=students[findId];
+
+            if (findId!==-1) {
+                let info=prompt(`Thông tin sinh viên cần xóa
+            ID: ${student.id} | Name: ${student.name} | Age: ${student.age} | GPA: ${student.gpa} | Status: ${student.status}
+            Xác nhận xóa sinh viên (y/n)`);
+            info=info.toLowerCase();
+
+            if(info==="y"){
+                students.splice(findId,1);
+            } else{
+                alert("Hủy thao tác xóa");
+                return;
+            }
+            } else {
+                alert("Không tìm thấy sinh viên cần xóa");
+            }
+        }
+
+        function complianceVerification() {
+            let under18 = students.some(s => s.age <= 18)?"YES":"NO";
+            let allActive = students.every(s => s.status === "active")?"YES":"NO";        
+            alert(`
+            Có học sinh <=18 tuổi: ${under18}
+            Danh sách đông nhất trạng thái : ${allActive} `);
+        };
+
+        function academicStatistics(params) {
+             if (students.length === 0) {
+                alert("Danh sách sinh viên hiện đang trống!");
+                return;
+            };
+
+            let averageGpa= students.reduce((acc,cur)=>(acc+cur.gpa)/students.length,0);
+            alert(`Điểm GPA trung bình của sinh viên là ${averageGpa.toFixed(2)}`);
+            
+        }
+        function normalizeData() {
+            let newStudent = students.map((ele)=>{
+                return {
+                    id:ele.id,
+                    name: ele.name.toUpperCase(),
+                    age: ele.age,
+                    gpa: ele.gpa,
+                    status:ele.status,
+                }
+            });
+            console.log(newStudent); 
+
+        }
+
+
+    </script>
+</body>
+</html>

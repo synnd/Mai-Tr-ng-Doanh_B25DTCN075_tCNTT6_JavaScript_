@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bài 4</h1>
+    <script>
+         const players = [
+
+            {name: "Messi", years: 18, salary: 100},
+            { name: "Ronaldo", years: 20, salary: 95},
+            { name: "Neymar", years: 12, salary: 90}, 
+            {name: "Mbappe", years: 7, salary: 85},
+            {name: "Haaland", years: 5, salary: 80},
+            { name: "Modric", years: 22, salary: 70},
+            { name: "Benzema", years: 19, salary: 75},
+        ];
+        function analyzeSalary(minYears, teamPlayers)  {
+            
+            let  player = teamPlayers.filter((ele,index)=>ele.years>minYears);
+            console.log(player);
+
+            let totalSalary=player.reduce((acc,cur)=> acc+=cur.salary,0);
+            console.log(totalSalary);
+            
+            let highestPaid = teamPlayers.reduce(
+                (max, cur) => cur.salary > max.salary ? cur : max
+            );
+
+            let lowestPaid = teamPlayers.reduce(
+                (min, cur) => cur.salary < min.salary ? cur : min
+            );
+
+             return {
+                totalSalary: totalSalary,
+                highestPaid: highestPaid,
+                lowestPaid: lowestPaid,
+            };
+          
+        }
+        console.log(analyzeSalary(10, players));
+    </script>
+</body>
+</html>
