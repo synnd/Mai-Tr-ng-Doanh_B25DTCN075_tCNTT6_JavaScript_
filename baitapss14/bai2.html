@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Danh Sach Sản Phẩm Cho Tet</h1>
+    <ul id="product-list">
+        <!-- Danh sách sản phẩm -->
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên san phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+    <!-- <div class="product"></div> -->
+
+    <script>
+         const products = [
+        { id: 1, name: "Bánh Chưng", price: 150000 },
+        { id: 2, name: "Giò Lua", price: 180000 },
+        { id: 3, name: "Cành Đào", price: 500000 },
+        { id: 4, name: "Mứt Tết", price: 120000 },
+        { id: 5, name: "Bao Lì Xì", price: 25000 },
+        { id: 6, name: "Dưa Hấu Tết", price: 80000 },
+            ];
+        
+        const productForm = document.getElementById("product-form");
+        const nameInput = document.getElementById("product-name");
+        const priceInput = document.getElementById("product-price");
+        // lấy chỗ hiển thị danh sách
+        let producList = document.getElementById("product-list");
+
+        productForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            // lấy giá trị từ form
+            const nameValue = nameInput.value;
+            const priceValue = priceInput.value;
+
+            if (nameValue === "" || priceValue === "") {
+                alert("Vui lòng nhập đầy đủ tên và giá sản phẩm!");
+                return;
+            }
+            // tạo object mới lưu thông tin được nhập vào;
+            const newProduct = {
+                id: products.length + 1, 
+                name: nameValue,
+                price: Number(priceValue),
+            };
+            products.push(newProduct);
+            console.log(products);
+            
+            //  Tạo thẻ HTML  và thêm vào danh sách ul
+            const li = document.createElement("li");
+            li.classList.add("product-item");
+            li.innerHTML = `
+                <p>${newProduct.name} - Giá: ${newProduct.price} VND</p>
+            `;
+
+            // const buttonDel=document.createElement("button");
+            // buttonDel.classList.add("delete-btn");
+            // buttonDel.innerHTML=`Xóa`;
+            // producList.appendChild(buttonDel);
+            // // Thêm vào product-list trên giao diện
+            
+            producList.appendChild(li);
+
+            //  Xóa sạch 2 input sau khi thêm thành công
+            nameInput.value = "";
+            priceInput.value = "";
+        });
+    </script>
+</body>
+</html>

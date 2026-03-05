@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Nhân Viên</title>
+    <link rel="stylesheet" href="">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; }
+        form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .btn-group { display: flex; gap: 10px; }
+        button { padding: 8px 15px; cursor: pointer; border: none; border-radius: 4px; color: white; }
+        #submitBtn { background-color: #28a745; }
+        #cancelBtn { background-color: #6c757d; }
+        .btn-edit { background-color: #ffc107; color: black; margin-right: 5px; }
+        .btn-delete { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="formTitle">Thêm Nhân Viên Mới</h2>
+    <form id="employeeForm">
+        <input type="hidden" id="employeeId">
+        <input type="text" id="fullName" placeholder="Họ và tên">
+        <input type="email" id="email" placeholder="Email (ví dụ: abc@gmail.com)">
+        <input type="date" id="dob">
+        
+        <div class="btn-group">
+            <button type="submit" id="submitBtn">Thêm Nhân Viên</button>
+            <button type="button" id="cancelBtn" style="display: none;">Hủy</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Họ Tên</th>
+                <th>Email</th>
+                <th>Ngày Sinh</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody id="employeeTableBody">
+            </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5">Tổng số nhân viên: <span id="totalCount">0</span></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<script>
+    // 1. Khởi tạo dữ liệu và biến hỗ trợ
+let employees = [];
+let nextId = 1;
+let editId = null; // Dùng để biết đang ở chế độ "Sửa" hay "Thêm"
+
+const form = document.getElementById('employeeForm');
+const tableBody = document.getElementById('employeeTableBody');
+const formTitle = document.getElementById('formTitle');
+const submitBtn = document.getElementById('submitBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+const totalCount = document.getElementById('totalCount');
+
+// 2. Hàm Render (Vẽ lại bảng từ mảng employees)
+function renderTable() {
+    tableBody.innerHTML = ''; // Xóa bảng cũ
+    
+    employees.forEach(emp => {
+        // Format ngày sinh sang dd/mm/yyyy
+        const date = new Date(emp.dob);
+        const formattedDate = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+
+        const row = `
+            <tr>
+                <td>${emp.id}</td>
+                <td>${emp.fullName}</td>
+                <td>${emp.email}</td>
+                <td>${formattedDate}</td>
+                <td>
+                    <button class="btn-edit" onclick="editEmployee(${emp.id})">Sửa</button>
+                    <button class="btn-delete" onclick="deleteEmployee(${emp.id})">Xóa</button>
+                </td>
+            </tr>
+        `;
+        tableBody.innerHTML += row;
+    });
+
+    // Cập nhật thống kê
+    totalCount.innerText = employees.length;
+}
+
+// 3. Xử lý sự kiện Submit Form (Thêm hoặc Cập nhật)
+form.onsubmit = function(e) {
+    e.preventDefault(); // Ngăn trang web tải lại
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const dob = document.getElementById('dob').value;
+
+    // Validation đơn giản
+    if (!fullName || !email || !dob) {
+        alert("Vui lòng điền đầy đủ tất cả các trường!");
+        return;
+    }
+    if (!email.includes('@') || !email.includes('.')) {
+        alert("Email không đúng định dạng!");
+        return;
+    }
+
+    if (editId === null) {
+        // CHẾ ĐỘ THÊM MỚI
+        const newEmp = { id: nextId++, fullName, email, dob };
+        employees.push(newEmp);
+    } else {
+        // CHẾ ĐỘ CẬP NHẬT
+        const index = employees.findIndex(emp => emp.id === editId);
+        employees[index] = { id: editId, fullName, email, dob };
+        resetForm();
+    }
+
+    renderTable();
+    form.reset();
+};
+
+// 4. Chức năng Sửa
+function editEmployee(id) {
+    const emp = employees.find(e => e.id === id);
+    if (!emp) return;
+
+    editId = id;
+    document.getElementById('fullName').value = emp.fullName;
+    document.getElementById('email').value = emp.email;
+    document.getElementById('dob').value = emp.dob;
+
+    formTitle.innerText = "Chỉnh Sửa Nhân Viên";
+    submitBtn.innerText = "Cập Nhật";
+    cancelBtn.style.display = "inline-block";
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 5. Chức năng Xóa
+function deleteEmployee(id) {
+    const emp = employees.find(e => e.id === id);
+    if (confirm(`Bạn có chắc chắn muốn xóa nhân viên ${emp.fullName}?`)) {
+        employees = employees.filter(e => e.id !== id);
+        
+        // Nếu đang sửa nhân viên này mà bị xóa thì reset form
+        if (editId === id) resetForm();
+        
+        renderTable();
+    }
+}
+
+// 6. Chức năng Hủy / Reset Form
+function resetForm() {
+    editId = null;
+    form.reset();
+    formTitle.innerText = "Thêm Nhân Viên Mới";
+    submitBtn.innerText = "Thêm Nhân Viên";
+    cancelBtn.style.display = "none";
+}
+
+cancelBtn.onclick = resetForm;
+</script>
+</body>
+</html>

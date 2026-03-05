@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+    * {
+        margin:0;
+        padding:0;
+        box-sizing: border-box;
+    }
+    form{
+        margin: 20px;
+        text-align: center;
+        display: inline-block;
+    }
+    label{
+        margin-right: 5px;
+    }
+    input[type="submit"]{
+        margin-top: 20px;
+        padding: 5px 10px;
+        text-align: center;
+    }
+    .bg-blue{
+        background-color: rgb(143, 143, 241);
+    }
+    </style>
+</head>
+<body>
+     <form action="" class="name-label" id="inputForm">
+        <!-- <h3 onclick="handleClick()">INPUT FORM</h3> -->
+         <h3>INPUT FORM</h3>
+        <label for="fullname" class="name-label">HỌ VÀ TÊN</label>
+        <input type="text" id="fullname" value="">
+        <br><br>
+        <label for="" class="label">EMAIL</label>
+        <input type="email">
+        <br>
+
+        <input type="submit" value="Gửi thông tin">
+    </form>
+    
+    <p id="p">Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta obcaecati, omnis aut aliquid numquam saepe! In quasi dignissimos omnis. Voluptate quibusdam at similique, ipsum est eum modi hic cum aliquam?</p>
+    <h1>Demo Event</h1>
+
+    <script>
+        function handleClick(params) {
+            let h3=document.getElementById("fullname");
+            h3.classList.toggle("bg-blue")
+            // console.log("Người fung click vào thẻ h3");            
+        }
+
+        let h3=document.getElementsByTagName("h3")[0];
+        // h3.onclick=handleClick;
+
+        // h3.addEventListener("click",(e)=>{
+        //     console.log(e.target);
+        // })
+
+        let input =document.getElementById("fullname");
+        let inputValue;
+        input.addEventListener("",()=>{
+            inputValue=input.value;            
+        })
+
+        let form=document.getElementById("inputForm");
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault();
+            console.log("kkkkkkkkkkkkkk");
+            
+        })
+
+    </script>
+</body>
+</html>

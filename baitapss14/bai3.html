@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+       <h1>Danh Sach Sản Phẩm Cho Tet</h1>
+    <ul id="product-list">
+        <!-- Danh sách sản phẩm -->
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên san phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+    <!-- <div class="product"></div> -->
+
+    <script>
+        const products = [
+    { id: 1, name: "Bánh Chưng", price: 150000 },
+    { id: 2, name: "Giò Lụa", price: 180000 },
+    { id: 3, name: "Cành Đào", price: 500000 }
+];
+
+const productList = document.getElementById("product-list");
+const productForm = document.getElementById("product-form");
+
+//  hiển thị
+function renderProduct(ele) {
+    
+    const li = document.createElement("li");
+    li.classList.add("product-item");
+    li.innerHTML = `
+        <span><strong>${ele.name}</strong> - ${ele.price.toLocaleString()} VND</span>
+        <button class="delete-btn">Xóa</button>
+    `;
+    productList.appendChild(li);
+
+    
+    const deleteBtn = li.querySelector(".delete-btn");
+    deleteBtn.addEventListener("click", function() {
+        
+        const isConfirm = confirm("Bạn có chắc muốn xóa sản phẩm này?");
+        
+        if (isConfirm) {
+            li.remove(); 
+        }
+    });
+}
+    
+  products.forEach(product => renderProduct(product));
+// bắt sự kiện nhập sản phẩm
+// productForm.addEventListener("submit", function (e) {
+//     e.preventDefault(); 
+
+//     const nameInput = document.getElementById("product-name");
+//     const priceInput = document.getElementById("product-price");
+
+//     if (nameInput.value === "" || priceInput.value === "") {
+//         alert("Vui lòng nhập đủ thông tin!");
+//         return;
+//     }
+//     const newProduct = {
+//         id: Date.now(), 
+//         name: nameInput.value,
+//         price: Number(priceInput.value)
+//     };
+//     renderProduct(newProduct);
+//     products.push(newProduct);
+//     nameInput.value = "";
+//     priceInput.value = "";
+// });
+    </script>
+</body>
+</html>

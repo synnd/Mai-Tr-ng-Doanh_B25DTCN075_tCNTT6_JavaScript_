@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf5e6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #c0392b;
+            color: #f1c40f;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        .left-col {
+            flex: 2;
+        }
+
+        .right-col {
+            flex: 1;
+        }
+
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            width: 29%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #e74c3c;
+        }
+
+        .product-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .product-card h3 {
+            font-size: 1.1em;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .product-card .price {
+            color: #d35400;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-add {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-add:hover {
+            background-color: #c0392b;
+        }
+
+        .cart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 5px solid #f1c40f;
+            position: sticky;
+            top: 20px;
+        }
+
+        #cart-list {
+            list-style: none;
+            padding: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            border-bottom: 2px solid #eee;
+        }
+
+        #cart-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .cart-item-price {
+            color: #555;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .btn-remove {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-remove:hover {
+            background: #7f8c8d;
+        }
+
+        .cart-summary {
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .cart-summary h3 {
+            color: #c0392b;
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .empty-msg {
+            color: #999;
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="vi">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chợ Tết Online 2026</title>
+        <!-- Nhúng CSS -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <header>
+            <h1>🧧 CHỢ TẾT ONLINE 🧧</h1>
+            <p>Sắm sửa đón xuân - Rinh lộc về nhà</p>
+        </header>
+
+        <div class="container">
+            <!-- Cột trái: Danh sách sản phẩm -->
+            <div class="left-col">
+                <h2>Gian Hàng Tết</h2>
+                <div id="product-list" class="grid-container">
+                    <!-- Javascript sẽ render sản phẩm vào đây -->
+                    <div class="product-card">
+                        <img src="./imgbtth/banhchung.webp" alt="">
+                        <h3>Bánh Chưng Tranh Khúc</h3>
+                        <p class="price">150.000đ</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./imgbtth/giolua.jpg" alt="">
+                        <h3>Giò Lụa Ước Lễ</h3>
+                        <p class="price">180.000đ</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./imgbtth/canhdao.webp" alt="">
+                        <h3>Cành Đào Nhật Tân</h3>
+                        <p class="price">500.000đ</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./imgbtth/muttet.webp" alt="">
+                        <h3>Mứt Tết Thập Cẩm</h3>
+                        <p class="price">120.000đ</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./imgbtth/lixi.webp" alt="">
+                        <h3>Lì Xì May Mắn</h3>
+                        <p class="price">20.000đ</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./imgbtth/duahau.jpg" alt="">
+                        <h3>Dưa Hấu Khắc Chữ</h3>
+                        <p class="price">60.000đ</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Giỏ hàng -->
+            <div class="right-col">
+                <div class="cart-box">
+                    <h2>🛒 Giỏ Hàng Của Bạn</h2>
+
+                    <!-- Danh sách các món đã mua -->
+                    <ul id="cart-list">
+                        <li class="empty-msg">Chưa có món nào...</li>
+                        <li>
+                            <span class="cart-item-name">Bánh Chưng Tranh Khúc</span>
+                            <div>
+                                <span class="cart-item-price">150.000</span>
+                                <button class="btn-remove">X</button>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="cart-item-name">Dưa Hấu Khắc Chữ</span>
+                            <div>
+                                <span class="cart-item-price">60.000</span>
+                                <button class="btn-remove">X</button>
+                            </div>
+                        </li> 
+                    </ul>
+
+                     <div class="cart-summary">
+                        <p>Tổng cộng:</p>
+                        <h3 id="total-price">210.000đ</h3>
+                        <button id="btn-checkout" class="btn-checkout"
+                            onclick="alert('Cảm ơn bạn đã mua hàng! Chúc mừng năm mới!')">Thanh Toán</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nhúng Javascript -->
+        <script>
+            const products = [
+
+                { id: 1, name: "Bánh Chưng", price: 150000, img: "./imgbtth/banhchung.webp" },
+
+                { id: 2, name: "Giò Lụa", price: 180000, img: "" },
+
+                { id: 3, name: "Cành Đào", price: 500000, img: "" },
+
+                { id: 4, name: "Mứt Tết", price: 120000, img: "" },
+
+                { id: 5, name: "Lì Xì (Tệp)", price: 20000, img: "" },
+
+                { id: 6, name: "Dưa Hấu", price: 60000, img: "" }
+
+            ];
+            const cart=[
+                { id: 1, name: "Bánh Chưng 2026", price: 150000, img: "" },
+
+                { id: 2, name: "Giò Lụa", price: 180000, img: "" },
+                
+                { id: 3, name: "Cành Đào", price: 500000, img: "" },
+
+            ];
+
+            function renderProducts() {
+                // lấy phần tử chứa tất cả sản phẩm
+                let listElementProduct=document.getElementById("product-list");
+                // console.log(listElementProduct);
+                
+                // duyệt mảng sản phẩm
+                products.forEach(product=>{
+                // với mỗi sản phẩm thì hiển thị ra giao diện
+                listElementProduct.innerHTML+=`<div class="product-card">
+                        <img src="${product.img}" alt="">
+                        <h3>${product.name}</h3>
+                        <p class="price">${product.price}</p>
+                        <button class="btn-add" id="btn-add-${product.id}">Thêm vào giỏ</button>
+                    </div>`
+
+                })
+                //     
+            }
+            function renderCart(params) {
+                let lisrCart=document.getElementById("right-col");
+                cart.forEach((cart)=>{
+                    lisrCart.innerHTML+=` <li>
+                            <span class="cart-item-name">${cart.name}</span>
+                            <div>
+                                <span class="cart-item-price">${cart.price.toLocaleString("vi-VN")}.</span>
+                                <button class="btn-remove">X</button>
+                            </div>
+                        </li>`
+
+                });
+                let emptyMsg=document.getElementsByClassName("empty-msg")[0];
+                if (cart.length!==0) {
+                    emptyMsg.innerHTML="";
+                }
+
+                let total=document.getElementById("total-price");
+                total.innerHTML=cart.reduce((a,c)=>a+=c.price,0).toLocaleString("vi-VN");
+            }
+            renderProducts();
+            renderCart();
+        </script>
+    </body>
+
+    </html>
+</body>
+
+</html>

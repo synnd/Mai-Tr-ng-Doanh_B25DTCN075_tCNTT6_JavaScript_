@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Danh Sach Sản Phẩm Cho Tet</h1>
+    <input type="text" id="search-input" placeholder="Tìm sản phẩm.....">
+
+    <ul id="product-list">
+        <!-- Danh sách sản phẩm -->
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên san phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+    <div class="product"></div>
+
+    <script>
+        const products = [
+    { id: 1, name: "Bánh Chưng", price: 150000 },
+    { id: 2, name: "Giò Lụa", price: 180000 },
+    { id: 3, name: "Cành Đào", price: 500000 }
+];  
+        let productList=document.getElementById("product-list");
+        let productForm=document.getElementById("product-form");
+        let searchInput=document.getElementById("search-input");
+
+        function render(product) {
+            let li=document.createElement("li");
+            li.classList.add("product-iteam");
+            li.innerHTML=`<span><strong>${product.name}</strong> - ${product.price.toLocaleString()} VND</span>`           
+            productList.appendChild(li);
+
+        }
+        products.forEach(ele=>render(ele));
+        searchInput.addEventListener("input",()=>{
+            // lấy giá trị người dùng nhập vào
+            let searchValue=searchInput.value.toLowerCase();
+            // duyệt tất cả thẻ li đã tạo và tiến hành duyệt mảng tìm kiếm
+            let items=document.querySelectorAll(".product-iteam");
+
+            items.forEach(item => {
+        const productName = item.querySelector("strong").innerText.toLowerCase();
+        
+        // Nếu tên sản phẩm chứa chuỗi tìm kiếm thì hiển thị, ngược lại ẩn đi
+        if (productName.includes(searchValue)) {
+            item.style.display = "flex";
+        } else {
+            item.style.display = "none";
+        }
+        });
+    });
+        
+    </script>
+</body>
+</html>

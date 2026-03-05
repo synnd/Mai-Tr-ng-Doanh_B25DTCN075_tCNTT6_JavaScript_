@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Danh Sach Sản Phẩm Cho Tet</h1>
+    <input type="text" id="search-input" placeholder="Tìm sản phẩm.....">
+
+    <ul id="product-list">
+        <!-- Danh sách sản phẩm -->
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên san phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+    
+    <div class="sort-controls">
+        <button id="sort-asc">Sắp xếp giá: Thấp Cao</button>
+        <button id="sort-desc">Sắp xếp giá: Cao Thấp</button>
+    </div>
+    <div class="product"></div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Bánh Chưng", price: 150000 },
+            { id: 2, name: "Giò Lụa", price: 180000 },
+            { id: 3, name: "Cành Đào", price: 500000 }
+        ];  
+        let nextId=4;
+        let productList=document.getElementById("product-list");
+        let productForm=document.getElementById("product-form");
+        let nameInput = document.getElementById("product-name");
+        let priceInput = document.getElementById("product-price");
+
+        function render(product) {
+            let li=document.createElement("li");
+            li.classList.add("product-item");
+            li.innerHTML=`<span><strong>${product.name}</strong> - ${product.price.toLocaleString()} VND</span>`           
+            productList.appendChild(li);
+
+        }
+        products.forEach(ele=>render(ele));
+
+        function createProduct(product) {
+            let nameValue= nameInput.value;
+            let priceValue=priceInput.value;
+            
+            const newProduct = {
+                id: nextId++, 
+                name: nameValue,
+                price: Number(priceValue),
+            };
+
+            products.push(newProduct);
+
+            nameInput.value = "";
+            priceInput.value = "";
+
+            render(newProduct);
+            
+        };
+        productForm.addEventListener("submit", function(e){
+            e.preventDefault();
+            createProduct();
+        });
+    </script>
+</body>
+</html>

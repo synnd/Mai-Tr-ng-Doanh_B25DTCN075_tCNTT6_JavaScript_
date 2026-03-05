@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Danh Sach Sản Phẩm Cho Tet</h1>
+    <ul id="product-list">
+        <!-- Danh sách sản phẩm -->
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên san phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+    <div class="product"></div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Bánh Chưng", price: 150000 },
+            { id: 2, name: "Giò Lụa", price: 180000 },
+            { id: 3, name: "Cành Đào", price: 500000 }
+        ];  
+        let productList=document.getElementById("product-list");
+        let productForm=document.getElementById("product-form");
+
+        function renderListProduct(product) {
+            let li=document.createElement("li");
+            // li.classList.add("product-item");
+             li.innerHTML = `
+                <span><strong>${product.name}</strong> - ${product.price.toLocaleString()} VND</span>
+                <button class="edit-price-btn">Sửa giá</button>
+            `;
+            productList.appendChild(li);
+            
+            const editBtn = li.querySelector(".edit-price-btn");
+            //const editBtn = li.getElementsByClassName("edit-price-btn")[0];
+            editBtn.addEventListener("click",(e)=>{
+                let newPrice=prompt("Nhập giá mới");
+                if (newPrice && !isNaN(newPrice)) {
+                    product.price=Number(newPrice);
+                    li.querySelector("span").innerHTML=`<strong>${product.name}</strong> - ${product.price.toLocaleString()} VND`;
+                }
+
+            })
+        }
+
+        products.forEach(ele=>renderListProduct(ele));
+
+    </script>
+</body>
+</html>

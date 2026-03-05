@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      const students = [
+  {
+    id: 1,
+    name: "Nguyễn Văn A",
+    age: 20,
+    gpa: 8.5,
+    status: "active",
+    createdAt: 1709340000000,
+    updatedAt: 1709340000000,
+    deletedAt: null
+  },
+  {
+    id: 2,
+    name: "Trần Thị B",
+    age: 22,
+    gpa: 9.2,
+    status: "active",
+    createdAt: 1709340050000,
+    updatedAt: 1709400000000,
+    deletedAt: null
+  },
+  {
+    id: 3,
+    name: "Lê Văn C",
+    age: 19,
+    gpa: 5.4,
+    status: "inactive",
+    createdAt: 1709340100000,
+    updatedAt: 1709345100000,
+    deletedAt: 1709350000000
+  },
+  {
+    id: 4,
+    name: "Phạm Thị D",
+    age: 21,
+    gpa: 7.8,
+    status: "active",
+    createdAt: 1709340200000,
+    updatedAt: 1709340200000,
+    deletedAt: null
+  },
+  {
+    id: 5,
+    name: "Hoàng Văn E",
+    age: 25,
+    gpa: 6.0,
+    status: "inactive",
+    createdAt: 1709340300000,
+    updatedAt: 1709500000000,
+    deletedAt: null
+  },
+{
+    id: 6,
+    name: "Mai Văn F",
+    age: 25,
+    gpa: 2.0,
+    status: "inactive",
+    createdAt: 1709340300000,
+    updatedAt: 1709500000000,
+    deletedAt: null
+  },
+  {
+    id: 7,
+    name: "Trần Văn E",
+    age: 25,
+    gpa: 0,
+    status: "active",
+    createdAt: 1709340300000,
+    updatedAt: 1709500000000,
+    deletedAt: null
+  }
+];
+  console.log(students);
+  
+    let choice;
+    let nextID=students.length+1;
+    do {
+        choice=prompt(`
+            === STUDENT MANAGER ADVANCED ==
+            1. Create Student
+            2. Update Student
+            3. Soft Delete Student
+            4. Restore Student
+            5. View Students
+            6. Analytics Dashboard
+            0. Exit`);
+        if (choice===null) {
+            alert("thoát chương trình");
+            break;
+        }
+
+         choice = Number(choice);
+            if (isNaN(choice) || choice < 0 || choice > 6) {
+                    alert("Plaese enter a number from 0 to 6 ");
+                continue;
+            }
+        switch (choice) {
+            case 1:
+                // createStudent();
+                console.log(createStudent());
+                
+                break;
+            case 2:
+                updateStudent();
+                break;
+            case 3:
+                delStudent();
+                break;
+            case 4:restoreStudent();
+                
+                break;
+            case 5:
+                viewStudent();
+                break;
+            case 6:
+                analyticsAndReporting();
+                break;
+            case 0:
+                alert("Thoát chương trình");
+                break;
+        }
+    } while (choice!==0);
+
+    function createStudent() {
+        let name=prompt("Nhập tên sinh viên mới");
+        let age =+prompt("Nhập tuổi sinh viên mới");
+        let gpa =+prompt("Nhập gpa sinh viên mới");
+        let status=prompt("Nhập trạng thái sinh viên ( 1 : active/ 0 : inactive)");
+        let createdAt = new Date().toLocaleString("vi-VN"); 
+        let newStudent={
+            id : nextID++,
+            name:name,
+            age:age,
+            gpa:gpa,
+            status:status==="1"?"active":"inactive",
+            createdAt:createdAt,
+            updatedAt:"",
+            deletedAt:"",
+        }
+       students.push(newStudent);  
+       alert("Thêm sinh viên thành công");
+    //    console.log(students);
+        return students;
+        
+    }
+
+    function updateStudent(){
+        let inputId=+prompt("Nhập ID sinh viên cần tìm");
+        let findId=students.findIndex(ele=>ele.id===inputId);
+        if (inputId<=0||isNaN(inputId)||inputId===null) {
+                alert("ID không hợp lệ");
+                return;
+            }
+        if (findId!==-1) {
+            students[findId].name=prompt("Nhập tên mới");
+            students[findId].age=+prompt("Nhập tuổi mới");
+            students[findId].gpa=+prompt("Nhập gpa mới");
+            students[findId].status=+prompt("Nhập trạng thái sinh viên ( 1 : active/ 0 : inactive)")===1?"active":"inactive";
+            students[findId].updatedAt= new Date().toLocaleString("vi-VN");
+            console.log(students[findId]);
+            
+        } else{
+            alert("Không tìm thấy sinh viên");        }       
+    }
+    // del
+    function delStudent() {
+        let inputId=+prompt("Nhập ID sinh viên cần xóa");
+        let findId=students.findIndex(ele=>ele.id===inputId);
+        if (inputId<=0||isNaN(inputId)||inputId===null) {
+                alert("ID không hợp lệ");
+                return;
+            }
+        if (findId!==-1) {
+            let choice =prompt(`Thông tin sinh viên
+       ID:  ${students[findId].id} | NAME: ${students[findId].name} | TRẠNG THÁI${students[findId].status}
+            Xác nhận xóa sinh viên này(y/n) ?`);
+            if (choice==="y") {
+                students[findId].status="inactive";
+                students[findId].deletedAt= new Date().toLocaleString("vi-VN");
+                alert("Xóa thành công")
+                console.log("Mảng sau xóa ",students);
+                
+            } else {
+                alert("Hủy thao tác xóa");
+                return;
+            }
+
+        } else{
+            alert("Không tìm thấy sinh viên!")
+        }
+
+        // console.log(findId)
+        // console.log(students);
+    }
+
+    function restoreStudent() {
+        let inputId=+prompt("Nhập ID sinh viên cần phục hồi");
+        let findId=students.findIndex(ele=>ele.id===inputId);
+        if (inputId<=0||isNaN(inputId)||inputId===null) {
+                alert("ID không hợp lệ");
+                return;
+            }
+
+        if (findId!==-1) {
+            let choice=prompt(`Thông tin sinh viên cần phục hồi
+        ${students[findId].id} ${students[findId].name} ${students[findId].status}
+        `)
+        choice=choice.trim().toLowerCase();
+        if (choice==="y") {
+            students[findId].status="active";
+            students[findId].updatedAt= new Date().toLocaleString("vi-VN");
+            alert("Phục hồi trạng thái thành công!");
+        } else {
+            alert("Hủy thao tác phục hồi");
+            return;
+        }
+        } else{
+            alert("KHông tìm thấy sinh viên")
+            return;
+        }
+    }
+
+    function viewStudent(params) {
+        let key=prompt("Nhập tên sinh viên muốn tìm kiếm");
+        let findName=students.filter(ele=>ele.name.toLowerCase().includes(key.toLowerCase()))
+        if (findName.length>0) {
+            console.log("Thông tin sinh viên " 
+            ,findName);
+            let filterActive=findName.filter(ele=>ele.status==="active");
+            // console.log(`Các sinh viên đang hoạt động ${filterActive}`);
+            
+            filterActive.forEach(ele=>{
+                console.log(
+                 `Các sinh viên đang hoạt động
+                ${ele.id} | ${ele.name} | ${ele.gpa} | ${ele.status}`)
+            });
+            let choice=prompt(`Bạn muốn sắp xếp:
+            1 Tăng dần
+            2. Giảm dần`);
+            if (choice===null) {
+                return;
+            }
+            choice=Number(choice);
+            switch (choice) {
+                case 1:
+                    let sortInAscendingOrder=findName.sort((a,b)=>a.gpa-b.gpa);
+                    console.log(sortInAscendingOrder);
+                    break;
+                case 2:
+                    let sortInDescendingOrder=findName.sort((a,b)=>b.gpa-a.gpa);
+                    console.log(sortInDescendingOrder);
+                    break;
+                default:
+                    break;
+            } 
+        } else{
+            alert("Không tìm thấy sinh viên");
+        }
+    }
+
+    function analyticsAndReporting(params) {
+        let totalStudent = students.reduce((acc,cur)=>acc=students.length,0);
+            console.log(`Tổng số sinh viên: ${totalStudent}`);
+        if (totalStudent === 0) {
+        console.log("Không có dữ liệu sinh viên.");
+        return;
+    }
+  let statusCounts = students.reduce((acc, cur) => {
+        if (cur.status === "active") {
+            acc.active += 1;
+        } else if (cur.status === "inactive") {
+            acc.inactive += 1;
+        }
+        return acc;
+    }, { active: 0, inactive: 0 }); // Khởi tạo giá trị ban đầu là một Object
+
+    console.log(`Số sinh viên Active: ${statusCounts.active}`);
+    console.log(`Số sinh viên Inactive: ${statusCounts.inactive}`);
+
+    if (statusCounts.inactive === 0) {
+        console.log("Tỷ lệ Active/Inactive: Không thể tính (vì số sinh viên Inactive bằng 0)");
+    } else {
+        let ratio = (statusCounts.active / statusCounts.inactive).toFixed(2);
+        console.log(`Tỷ lệ Active/Inactive: ${ratio}`);
+    }
+
+    let studentsWithAGpaOf0=students.reduce((acc,cur)=>cur.gpa===0?acc+1:acc,0)
+    console.log("Danh sách sinh viên có GPA=0 : ",studentsWithAGpaOf0);
+    let studentsWithAGPALessThan3= students.reduce((acc,cur)=>cur.gpa<3?acc+1:acc,0)
+    console.log("Danh sách sinh viên có GPA<3",studentsWithAGPALessThan3);
+
+    let academicDistribution = students.reduce((acc, student) => {
+
+        if (student.gpa >= 8) {
+            acc.gioi.push(student);
+        } 
+        else if (student.gpa >= 6.5) {
+            acc.kha.push(student);
+        } 
+        else if (student.gpa >= 5) {
+            acc.trungBinh.push(student);
+        } 
+        else {
+            acc.yeu.push(student);
+        }
+
+        return acc;
+
+    }, {
+    gioi: [],
+    kha: [],
+    trungBinh: [],
+    yeu: []
+});
+
+console.log("===== PHÂN LOẠI HỌC LỰC =====");
+
+console.log("Giỏi:", academicDistribution.gioi.length);
+console.table(academicDistribution.gioi);
+
+console.log("Khá:", academicDistribution.kha.length);
+console.table(academicDistribution.kha);
+
+console.log("Trung bình:", academicDistribution.trungBinh.length);
+console.table(academicDistribution.trungBinh);
+
+console.log("Yếu:", academicDistribution.yeu.length);
+console.table(academicDistribution.yeu);
+
+    let top5 = [...students]
+    .sort((a,b)=>b.gpa-a.gpa)
+    .slice(0,5);
+    console.log("Top 5 GPA cao nhất",top5);
+    let top5Youngest = [...students]
+    .sort((a, b) => a.age - b.age)
+    .slice(0, 5);
+    console.log("top 5 nhỏ tuổi nhất",top5Youngest);
+    
+}
+       
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    * {
+        margin:0;
+        padding:0;
+        box-sizing: border-box;
+    }
+    form{
+        margin: 20px;
+        text-align: center;
+        display: inline-block;
+    }
+    label{
+        margin-right: 5px;
+    }
+    input[type="submit"]{
+        margin-top: 20px;
+        padding: 5px 10px;
+        text-align: center;
+    }
+    .bg-blue{
+        background-color: rgb(143, 143, 241);
+    }
+    </style>
+</head>
+<body>
+    <form action="" class="name-form" id="form">
+        <h3 style="display:none;">INPUT FORM</h3>
+        <label for="fullname" class="label">HỌ VÀ TÊN</label>
+        <input type="text" id="fullname" value="nhập thông tin">
+        <br><br>
+        <label for="" class="label">EMAIL</label>
+        <input type="email">
+        <br>
+
+        <input type="submit" value="Gửi thông tin">
+    </form>
+    
+    <p id="p">Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta obcaecati, omnis aut aliquid numquam saepe! In quasi dignissimos omnis. Voluptate quibusdam at similique, ipsum est eum modi hic cum aliquam?</p>
+
+    <h1>DOM Methods</h1>
+    <script>
+        console.log("5" *"2"+3);
+        // truy cập phần tử thông qua DOM
+        // let input=document.getElementById("fullname");
+        // let labelElement=document.getElementsByClassName("label")
+        // console.log(input);
+        // console.log(document.getElementById("fullname"));
+        // console.log(document.getElementsByClassName("label"));
+        // console.log(document.getElementsByTagName("br"));
+        
+        // console.log(document.querySelector(".label"));
+        // console.log(document.querySelectorAll(".label"));
+        
+        // console.log(labelElement);
+        // console.log(input.id);
+        // lấy nội dung phần tử
+        // let inputForm=document.getElementById("form");
+        // // nội dung html bên trong phần tử
+        // console.log(inputForm.innerHTML);
+        // //in ra text bên trong phần tử cả khoảng trắng,xuống dòng trên file html, cả các phần tử bị ẩn đi
+        // console.log(inputForm.textContent);
+        // // chỉ lấy text hiển thị trên giao diện, bỏ qua khoảng trắng và các thẻ bị ẩn.
+        // console.log(inputForm.innerText);
+        // // ghi đè nội dung
+        // // inputForm.innerHTML="<h1>Đây là nội dung HTML thêm vào tử JS, nội dung này ghi đè innerHTML cũ</h1>";
+        // inputForm.innerHTML+="<h1>Đây là nội dung HTML thêm vào tử JS, nội dung này được thêm vào innerHTML cũ</h1>";
+
+        //lấy thuộc tính phần tử
+        let inputForm=document.getElementById("form");
+        let inputElement=document.getElementById("fullname")
+        console.log(inputElement.value);
+        
+        inputForm.classList.add(".bg-blue");// thêm class
+        inputForm.classList.remove(".bg-blue");// xóa class
+        inputForm.classList.toggle(".bg-blue");//  chưa có thì thêm, có rồi thì xóa
+        
+        console.log(inputForm.children);
+
+        // các phương thức DOM cơ  bản
+
+        // tạo phần tuer html
+        let headerElement =document.createElement("h1");
+        // thêm nọi dung
+        headerElement.innerText="Đây là nội dung tạo dòng 89";
+        console.log(headerElement);
+        // thêm ptu vừa tạo vào body
+        let body=document.getElementsByTagName("body");
+        body[0].appendChild(headerElement);
+        
+    </script>
+</body>
+</html>
