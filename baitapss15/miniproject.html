@@ -57,13 +57,19 @@
 
       let valueInput =document.getElementById("taskInput");
       let btnAdd=document.getElementById("addBtn");
-      let content=document.getElementById("taskList")
+      let content=document.getElementById("taskList");
+      let completedCount = document.getElementById("completedCount");
+      let totalCount = document.getElementById("totalCount");
       // console.log(valueInput.value);
+      // gán sự kiện cho phần thêm
       btnAdd.addEventListener('click',createTask);
       // 
       function createTask() {
         // console.log(valueInput);
         let getValueInput=valueInput.value;
+        if (getValueInput==="") {
+          return alert("Hãy nhập công việc");
+        }
         let newTask={
           id: Date.now() ,
           name:getValueInput,
@@ -72,13 +78,12 @@
         valueInput.value="";
         valueInput.focus();
         listTask.push(newTask);
-        console.log(listTask);
-
         renderListTask();
-      }
+      };
       
       // render 
       function renderListTask() {
+        content.innerHTML="";
         if(listTask.length===0){
           content.innerHTML=`
               <div class="empty-state">
@@ -88,8 +93,10 @@
                 </div>
               </div>
           `;
+          return;
         } else{
           listTask.forEach(ele=>{
+
             let newText=document.createElement("div");
             newText.innerHTML=`
                 <div class="task-item" data-id="2">
@@ -106,7 +113,9 @@
           })
         }
       }
-      renderListTask();
+       renderListTask();
+
+
     </script>
   </body>
 </html>

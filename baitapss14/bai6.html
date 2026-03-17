@@ -35,20 +35,22 @@
         let productForm=document.getElementById("product-form");
         let nameInput = document.getElementById("product-name");
         let priceInput = document.getElementById("product-price");
-
+        let ascSort = document.getElementById("sort-asc");
+        let descSort = document.getElementById("sort-desc");
+        // hàm hiển thị
         function render(product) {
             let li=document.createElement("li");
             li.classList.add("product-item");
-            li.innerHTML=`<span><strong>${product.name}</strong> - ${product.price.toLocaleString()} VND</span>`           
+            li.innerHTML=`<span><strong>${product.name}</strong> - ${product.price.toLocaleString("vi-VN")} VND</span>`           
             productList.appendChild(li);
-
         }
+        // hiển thị danh sách
         products.forEach(ele=>render(ele));
-
+        // hàm tạo sản phẩm mới
         function createProduct(product) {
             let nameValue= nameInput.value;
             let priceValue=priceInput.value;
-            
+
             const newProduct = {
                 id: nextId++, 
                 name: nameValue,
@@ -63,10 +65,35 @@
             render(newProduct);
             
         };
-        productForm.addEventListener("submit", function(e){
+        
+        // sắp xếp tăng
+        function ascendingSort() {
+            products.sort((a,b)=>a.price-b.price);
+            productList.innerHTML="";
+            products.forEach(product=>{
+                render(product);
+            })
+
+        }
+        ascSort.addEventListener("click",(e)=>{
             e.preventDefault();
-            createProduct();
-        });
+            ascendingSort();
+        })
+
+        // sắp xếp giảm 
+        function descendingSort(params) {
+             products.sort((a,b)=>b.price-a.price);
+            productList.innerHTML = "";
+            products.forEach(product=>{
+                render(product);
+            })
+
+        }
+
+        descSort.addEventListener("click",(e)=>{
+            e.preventDefault();
+            descendingSort();
+        })
     </script>
 </body>
 </html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+        .container {
+            width: 500px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #c62828; /* Đỏ đậm hơn chút */
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .header h2 { margin: 0 0 5px 0; }
+        .header p { margin: 0; font-size: 14px; opacity: 0.9; }
+        
+        #todo-list {
+            list-style-type: none;
+            padding: 20px;
+            margin: 0;
+            background-color: #fdfaf3;
+        }
+
+        /* Style chung cho mỗi công việc */
+        .todo-item {
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            cursor: pointer; /* Đổi con trỏ thành bàn tay để biết có thể click */
+            transition: all 0.2s;
+            user-select: none; /* Tránh bôi đen chữ khi click đúp */
+        }
+
+        /* Trạng thái CHƯA LÀM (Mặc định) */
+        .todo-item.pending {
+            background-color: #fffde7;
+            border-left: 5px solid #ffb300;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+        }
+        .todo-item.pending .icon {
+            color: #ffb300;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        /* Trạng thái ĐÃ LÀM */
+        .todo-item.completed {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            color: #6d8e6f; /* Chữ xám xanh */
+            display: flex;
+            justify-content: space-between;
+        }
+        .todo-item.completed .icon {
+            color: #4caf50;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+        
+        /* Gạch ngang chữ (tùy chọn, tôi để nhẹ cho giống hình) */
+        .todo-item.completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .input-section {
+            background-color: #fdfaf3;
+            padding: 20px 20px 0 20px; /* Thêm padding trên, trái, phải */
+            display: flex;
+            gap: 10px; /* Khoảng cách giữa ô input và nút */
+        }
+        #new-task-input {
+            flex: 1; /* Input tự động chiếm hết chiều ngang còn dư */
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+        }
+        #new-task-input:focus {
+            border-color: #f57c00; /* Viền cam khi click vào */
+        }
+        #add-btn {
+            background-color: #f57c00;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        #add-btn:hover {
+            background-color: #e65100;
+        }
+        
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #999;
+            background-color: white;
+            border-top: 1px solid #eee;
+        }
+    </style>
+    </style>
+</head>
+<body>
+
+      <div class="container">
+        <div class="header">
+            <h2>Công việc chuẩn bị Tết</h2>
+            <p> Thêm công việc mới & đánh dấu hoàn thành</p>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="new-task-input" placeholder="Nhập công việc mới...">
+            <button id="add-btn" onclick="addNewTask(event)">Thêm</button>
+        </div>
+        
+        <ul id="todo-list"></ul>
+       <div class="footer">
+            Trạng thái được lưu tự động vào localStorage • Refresh để kiểm tra
+            <button onclick="restoreData()" style="padding: 5px 10px; cursor: pointer; border-radius: 4px; border: 1px solid #ccc;">
+                Khôi phục dữ liệu gốc
+            </button>
+        </div>
+        <p id="message" class="footer-msg"></p>
+        
+    </div>
+
+    <script>
+        const initialTodos = [
+            { id: 1, task: "Mua bánh chưng", done: false },
+            { id: 2, task: "Dọn nhà đón Tết", done: false },
+            { id: 3, task: "Gói bánh chưng", done: false },
+            { id: 4, task: "Trang trí nhà cửa bằng hoa mai, hoa đào", done: false },
+            { id: 5, task: "Mua phong bao lì xì", done: false },
+            { id: 6, task: "Chuẩn bị mâm ngũ quả", done: false }
+        ];
+
+        let todos = []; // Mảng chứa dữ liệu hiện tại
+
+        // 2. Hàm khởi tạo dữ liệu khi mở trang
+        function loadData() {
+            const savedData = localStorage.getItem("myTodos");
+            
+            if (savedData === null) {
+                // Nếu chưa có, dùng dữ liệu mẫu và lưu lại ngay lập tức
+                todos = initialTodos;
+                localStorage.setItem("myTodos", JSON.stringify(todos));
+            } else {
+                // Nếu đã có, giải mã chuỗi JSON thành mảng
+                todos = JSON.parse(savedData);
+            }
+            
+            renderList();
+        }
+
+        // 3. Hàm hiển thị danh sách ra màn hình
+        function renderList() {
+            const ulElement = document.getElementById("todo-list");
+            ulElement.innerHTML = ""; 
+
+            todos.forEach(function(item, index) {
+                const li = document.createElement("li");
+                
+                if (item.done === true) {
+                    li.className = "todo-item completed";
+                    li.innerHTML = `<span class="icon">✔ <span class="task-text">${item.task}</span> </span> <button class="btn-del" onclick=" delTodos(${item.id})"> 🗑️ </button>`;// ngắn chặn sự kiện sang li
+
+                } else {
+                    li.className = "todo-item pending";
+                    li.innerHTML = `<span class="icon">○ <span class="task-text">${item.task}</span></span>  <button class="btn-del" onclick=" delTodos(${item.id})"> 🗑️ </button>`;
+                }
+
+                li.onclick = function() {
+                    toggleTask(index);
+                };
+
+                ulElement.appendChild(li);
+            });
+        }
+
+        // 4. Hàm xử lý khi người dùng click vào một công việc
+        function toggleTask(index) {
+            // Đảo ngược trạng thái
+            todos[index].done = !todos[index].done;
+
+            // Lưu lại toàn bộ mảng mới vào localStorage (Ghi đè lên dữ liệu cũ)
+            localStorage.setItem("myTodos", JSON.stringify(todos));
+            renderList();
+        }
+
+        function addNewTask(event) {
+            event.preventDefault();
+            let task=document.getElementById("new-task-input");
+            let taskValue=task.value;
+            if (taskValue === "") {
+                alert("Vui lòng nhập công việc!");
+                return;
+            }
+
+            let newTask={
+                id:todos.length!=0 ? todos[todos.length-1].id +1 : 1,
+                task:taskValue,
+                done:false,
+            }
+            todos.push(newTask);
+            localStorage.setItem("myTodos", JSON.stringify(todos));
+
+            renderList();
+            task.value="";
+        }
+
+        function delTodos(id) {
+            todos =todos.filter(ele=>ele.id!==id);
+            localStorage.setItem("myTodos",JSON.stringify(todos));
+            renderList();
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

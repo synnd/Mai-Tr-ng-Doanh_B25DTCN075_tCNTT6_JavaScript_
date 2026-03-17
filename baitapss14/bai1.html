@@ -4,6 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        
+            body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:#f4f6f8;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+        }
+
+        #search-input{
+            width:250px;
+            padding:8px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:6px;
+        }
+
+        #product-form input{
+            padding:8px;
+            margin-right:8px;
+            border:1px solid #ccc;
+            border-radius:6px;
+        }
+
+        #product-form button{
+            padding:8px 12px;
+            background-color:#4CAF50;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        #product-form button:hover{
+            background-color:#45a049;
+        }
+
+        .sort-controls{
+            margin-top:15px;
+        }
+
+        .sort-controls button{
+            padding:8px 12px;
+            margin-right:10px;
+            border:none;
+            border-radius:6px;
+            background-color:#2196F3;
+            color:white;
+            cursor:pointer;
+        }
+
+        .sort-controls button:hover{
+            background-color:#1976D2;
+        }
+
+        .product{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:white;
+            padding:12px;
+            margin:10px 0;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product h3{
+            margin:0;
+        }
+
+        .product p{
+            margin:0;
+            color:#555;
+        }
+
+    </style>
 </head>
 <body>
 
@@ -33,13 +113,14 @@
         
         products.forEach((ele)=>{
             const div = document.createElement("div");
-            // div.classList.add("product");
+            div.classList.add("product");
             div.innerHTML=`
             <h3>${ele.name}</h3>
             <p>Giá: ${ele.price} VND</p>
             `;
+            // div.style.display="flex";
             producList.appendChild(div);
-        })
+        });
         
     </script>
 </body>

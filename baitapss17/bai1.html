@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách việc cần làm Tết</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fdf5e6; display: flex; justify-content: center; padding-top: 50px; }
+        .todo-container { width: 400px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header { background-color: #d32f2f; color: white; text-align: center; padding: 20px; }
+        .header h2 { margin: 0; font-size: 20px; }
+        .todo-item { display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid #eee; margin: 10px; background: #fffaf0; border-radius: 5px; }
+        .status { color: #bcaaa4; font-size: 0.9em; }
+        .footer-msg { text-align: center; font-size: 12px; color: #888; padding: 10px; }
+
+    </style>
+</head>
+
+<body>
+    <div class="todo-container">
+        <div class="header">
+            <h2>Chuẩn bị Tết Nguyên Đán</h2>
+            <p>Danh sách việc cần làm</p>
+        </div>
+        
+        <div id="todo-list"></div>
+
+        <p id="message" class="footer-msg"></p>
+    </div>
+
+    <script>
+        const initialTodos = [
+            { id: 1, task: "Mua bánh chưng", done: false },
+            { id: 2, task: "Dọn nhà đón Tết", done: false },
+            { id: 3, task: "Gói bánh chưng", done: false },
+            { id: 4, task: "Trang trí nhà cửa", done: false }
+        ];
+
+// 2. Hàm hiển thị danh sách ra màn hình
+        function renderTodos(todos) {
+            const todoListContainer = document.getElementById('todo-list');
+            todoListContainer.innerHTML = '';
+
+            todos.forEach(item => {
+                const todoItem = document.createElement('div');
+                todoItem.className = 'todo-item';
+                todoItem.innerHTML = `
+                    <span>🌸 ${item.task}</span>
+                    <span class="status">${item.done}</span>
+                `;
+                todoListContainer.appendChild(todoItem);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTodos(initialTodos);
+            const storedData = localStorage.getItem('myTodos');
+
+            if (!storedData) {
+                // Nếu CHƯA CÓ (lần đầu tiên load), thực hiện lưu vào localStorage
+                localStorage.setItem('myTodos', JSON.stringify(initialTodos));
+                document.getElementById('message').innerText = 
+                    "Đã lưu vào localStorage lần đầu tiên. Refresh trang để kiểm tra.";
+                console.log("Đã lưu dữ liệu lần đầu.");
+            } else {
+                // Nếu ĐÃ CÓ (khi F5), thông báo thành công
+                document.getElementById('message').innerText = 
+                    "Dữ liệu đã tồn tại trong localStorage (Key: myTodos).";
+                console.log("Dữ liệu lấy từ localStorage:", JSON.parse(storedData));
+            }
+        });
+
+    </script>
+</body>
+</html>

@@ -37,20 +37,30 @@ function renderProduct(ele) {
         <button class="delete-btn">Xóa</button>
     `;
     productList.appendChild(li);
-
-    
-    const deleteBtn = li.querySelector(".delete-btn");
-    deleteBtn.addEventListener("click", function() {
+    delProduct(li);
+    // const deleteBtn = li.querySelector(".delete-btn");
+    // deleteBtn.addEventListener("click", function() {
         
-        const isConfirm = confirm("Bạn có chắc muốn xóa sản phẩm này?");
+    //     const isConfirm = confirm("Bạn có chắc muốn xóa sản phẩm này?");
         
-        if (isConfirm) {
-            li.remove(); 
-        }
-    });
+    //     if (isConfirm) {
+    //         li.remove(); 
+    //     }
+    // });
 }
     
   products.forEach(product => renderProduct(product));
+
+    function delProduct(ele) {
+        let delBtn=ele.querySelector(".delete-btn");
+        delBtn.addEventListener("click",(e)=>{
+            let isConfirm=confirm("Bạn chắc chắn muốn xóa?");
+            if (isConfirm) {
+                ele.remove();
+            }
+        })
+    }
+
 // bắt sự kiện nhập sản phẩm
 // productForm.addEventListener("submit", function (e) {
 //     e.preventDefault(); 

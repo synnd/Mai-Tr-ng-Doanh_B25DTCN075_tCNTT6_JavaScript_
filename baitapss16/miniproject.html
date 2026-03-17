@@ -71,9 +71,8 @@ const submitBtn = document.getElementById('submitBtn');
 const cancelBtn = document.getElementById('cancelBtn');
 const totalCount = document.getElementById('totalCount');
 
-// 2. Hàm Render (Vẽ lại bảng từ mảng employees)
 function renderTable() {
-    tableBody.innerHTML = ''; // Xóa bảng cũ
+    tableBody.innerHTML = ''; 
     
     employees.forEach(emp => {
         // Format ngày sinh sang dd/mm/yyyy
