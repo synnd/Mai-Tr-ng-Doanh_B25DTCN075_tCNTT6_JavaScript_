@@ -3,7 +3,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản Lý Sản Phẩm</title>
-    <link rel="stylesheet" href="product-management.css" />
     <style>
         * {
   margin: 0;
@@ -521,7 +520,7 @@ tbody td {
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn-submit" id="submitBtn">
+            <button type="submit" class="btn-submit" id="submitBtn" onclick="addProducts(event)">
               ➕ Thêm Sản Phẩm
             </button>
             <button
@@ -532,7 +531,7 @@ tbody td {
             >
               ❌ Hủy
             </button>
-            <button type="button" class="btn-clear" id="clearAllBtn">
+            <button type="button" class="btn-clear" id="clearAllBtn" onclick="deleteAllProduct(event)">
               🗑️ Xóa Tất Cả
             </button>
           </div>
@@ -564,7 +563,7 @@ tbody td {
       <section class="list-section">
         <h2>Danh Sách Sản Phẩm</h2>
         <div class="table-container" id="table-container">
-          
+         
         </div>
       </section>
 
@@ -584,6 +583,243 @@ tbody td {
       </footer>
     </div>
 
-    <script src="product-management.js"></script>
+    <script>
+let products = [
+  {
+    id: 1,
+    name: "iPhone 15 Pro",
+    catalog: "Điện tử",
+    price: 30000000,
+    quantity: 10,
+    describe: "Điện thoại cao cấp của Apple, chip A17 Pro"
+  },
+  {
+    id: 2,
+    name: "Áo thun nam basic",
+    catalog: "Thời trang",
+    price: 150000,
+    quantity: 50,
+    describe: "Áo thun cotton 100%, thoáng mát"
+  },
+  {
+    id: 3,
+    name: "Mì tôm Hảo Hảo",
+    catalog: "Thực phẩm",
+    price: 3500,
+    quantity: 200,
+    describe: "Mì ăn liền tiện lợi, phổ biến"
+  },
+  {
+    id: 4,
+    name: "Nồi chiên không dầu",
+    catalog: "Đồ gia dụng",
+    price: 1200000,
+    quantity: 15,
+    describe: "Giúp nấu ăn ít dầu mỡ, tốt cho sức khỏe"
+  },
+  {
+    id: 5,
+    name: "Sách JavaScript cơ bản",
+    catalog: "Sách",
+    price: 200000,
+    quantity: 30,
+    describe: "Tài liệu học JS cho người mới bắt đầu"
+  }
+];      //let products = JSON.parse(localStorage.getItem("products")) || [];            // let productForm=document.getElementById("productForm");
+            // productForm.addEventListener("submit",addProducts);
+            
+        let editingId = null;
+
+        function addProducts(event) {
+            event.preventDefault();
+            let nameProduct=document.getElementById("productName");
+            let catalog=document.getElementById("productCategory");
+            let price=document.getElementById("productPrice");
+            let quantity=document.getElementById("productQuantity");
+            let describe=document.getElementById("productDescription");
+            if (!nameProduct.value || !catalog.value || !price.value || !quantity.value) {
+                alert("Vui lòng nhập đầy đủ các thông tin bắt buộc (*)");
+                return;
+            }
+            if (editingId!==null) {
+                // cập nhật
+                let index=products.findIndex(ele=>ele.id===editingId);
+                if (index!==-1) {
+                    products[index].name=nameProduct.value;
+                    products[index].catalog = catalog.value;
+                    products[index].price = price.value;
+                    products[index].quantity = quantity.value;
+                    products[index].describe = describe.value;
+                }
+
+                alert("Cập nhật sản phẩm thành công!");
+                resetForm();
+            } else {
+                // thêm
+                    let newProduct={
+                    id: products.length!==0?products[products.length-1].id+1 : 1,
+                    name:nameProduct.value,
+                    catalog:catalog.value,
+                    price: Number(price.value),
+                    quantity: Number(quantity.value),
+                    describe:describe.value,
+                };
+                products.push(newProduct);
+                alert("Thêm sản phẩm mới thành công!");
+            }
+
+                nameProduct.value='',
+                catalog.value='',
+                price.value='',
+                quantity.value='',
+                describe.value='',
+            localStorage.setItem("products",JSON.stringify(products));
+            renderProduct();
+        }
+function renderProduct() {
+    let productList = document.getElementById("table-container");
+    productList.innerHTML = "";
+
+    let table = document.createElement("table");
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá (VND)</th>
+                <th>Số lượng</th>
+                <th>Mô tả</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody id="product-body"></tbody>
+    `;
+
+    productList.appendChild(table);
+
+    let tbody = document.getElementById("product-body");
+
+    products.forEach(ele => {
+        let row = document.createElement("tr");      
+
+        row.innerHTML = `
+            <td>${ele.id}</td>
+            <td>${ele.name}</td>
+            <td>${ele.catalog}</td>
+            <td>${Number(ele.price).toLocaleString()} ₫</td>            
+            <td>${ele.quantity}</td>
+            <td>${ele.describe}</td>
+            <td>
+                <button onclick="deleteProduct(${ele.id})">🗑️Xóa</button>
+                <button onclick="updateProduct(${ele.id})">✏️Sửa</button>
+            </td>
+        `;
+
+        tbody.appendChild(row);
+    });
+    // updateProduct();
+}
+
+      function getDataLocale(){
+          let getData = localStorage.getItem('item');
+          console.log(getData);
+          if(getData){
+          products = JSON.parse(getData)
+          renderData()
+      }}
+      getDataLocale()
+    function updateProduct(id) {
+        let product=products.find(ele=>ele.id===id);
+        if(!product) return;
+        editingId=id;
+        document.getElementById("productName").value = product.name;
+        document.getElementById("productCategory").value = product.catalog;
+        document.getElementById("productPrice").value = product.price;
+        document.getElementById("productQuantity").value = product.quantity;
+        document.getElementById("productDescription").value = product.describe;
+
+        document.getElementById("formTitle").innerText = "Chỉnh Sửa Sản Phẩm";
+        document.getElementById("submitBtn").innerHTML = "🔄 Cập Nhật";
+        document.getElementById("cancelBtn").style.display = "inline-block";
+    };
+
+    // hàm reset form (nút hủy)
+    function resetForm() {
+        document.getElementById("productForm").reset();
+        editingId=null;
+        document.getElementById("formTitle").innerText = "Thêm Sản Phẩm Mới";
+        document.getElementById("submitBtn").innerHTML = "➕ Thêm Sản Phẩm";
+        document.getElementById("cancelBtn").style.display = "none";
+    }
+    document.getElementById("cancelBtn").addEventListener("click",resetForm);
+
+    // xóa
+    function deleteProduct(id) {
+        let productIndex=products.findIndex(ele=>ele.id===id);
+        if (productIndex===-1) {
+            return;
+        }
+        let isConfirmed=confirm(`Bạn có chắc muốn xóa sản phẩm ${products[productIndex].name}`);
+        if (isConfirmed) {
+            products.splice(productIndex,1);
+            localStorage.setItem("products", JSON.stringify(products));
+            // nếu sản phẩm đang bị xóa chính là sản phẩm đg chỉnh sửa trên form thì reset forrm
+            if (editingId === id) {
+            resetForm();
+        }
+            renderProduct();
+        } 
+    }
+
+    function deleteProducts(id) {
+      let findId=products.findIndex(ele=>ele.id===id);
+      if (findId===-1) {
+        return;
+      }
+      let isConfirm=confirm("Bạn chắc chắn muốn xóa?");
+      if (isConfirm) {
+        products.splice(findId,1);
+        localStorage.setItem("products", JSON.stringify(products));
+        renderProduct();
+        alert("Xóa thành công!!!");
+      }
+    }
+    // xóa tất cả
+    function deleteAllProduct(event) {
+        event.preventDefault();
+        if (products.length === 0) {
+        alert("Danh sách sản phẩm hiện đang trống!");
+        return;
+    }
+    let isConfirmed = confirm("⚠️ CẢNH BÁO NGHIÊM TRỌNG:\nBạn có chắc chắn muốn xóa TOÀN BỘ danh sách sản phẩm không?\nHành động này sẽ xóa sạch dữ liệu và KHÔNG THỂ khôi phục!");
+    if (isConfirmed) {
+       products = [];
+        localStorage.setItem("products", JSON. stringify(products));      
+        resetForm();
+        renderProduct();
+    }
+    }
+    // tìm kiếm
+    let searchInput=document.getElementById("searchInput"); 
+    searchInput.addEventListener("input",function searchProduct() {
+        let searchValue=searchInput.value;
+
+        let rows = document.querySelectorAll("#product-body tr");        
+
+        rows.forEach(row=>{
+          // lấy tên sản phẩm
+          let productName = row.querySelector("td:nth-child(2)").innerText.toLowerCase();   
+          if (productName.includes(searchValue.toLowerCase())) {
+            row.style.display="";
+          }else{
+            row.style.display="none";
+          }
+          
+         })
+    });
+    renderProduct();
+    </script>
   </body>
 </html>

@@ -46,7 +46,7 @@
             transition: all 0.2s;
             user-select: none; /* Tránh bôi đen chữ khi click đúp */
         }
-
+      
         /* Trạng thái CHƯA LÀM (Mặc định) */
         .todo-item.pending {
             background-color: #fffde7;
@@ -74,6 +74,7 @@
             margin-right: 15px;
             font-size: 18px;
         }
+      
         
         /* Gạch ngang chữ (tùy chọn, tôi để nhẹ cho giống hình) */
         .todo-item.completed .task-text {
@@ -153,7 +154,7 @@
             { id: 1, task: "Mua bánh chưng", done: false },
             { id: 2, task: "Dọn nhà đón Tết", done: false },
             { id: 3, task: "Gói bánh chưng", done: false },
-            { id: 4, task: "Trang trí nhà cửa bằng hoa mai, hoa đào", done: false },
+            { id: 4, task: "Trang trí nhà cửa", done: false },
             { id: 5, task: "Mua phong bao lì xì", done: false },
             { id: 6, task: "Chuẩn bị mâm ngũ quả", done: false }
         ];
@@ -175,7 +176,14 @@
             
             renderList();
         }
-
+        function restoreData() {
+            if (confirm("Bạn có chắc chắn muốn khôi phục lại dữ liệu gốc? Các công việc mới thêm sẽ bị xóa.")) {
+        // 1. Xóa dữ liệu hiện tại trong localStorage
+        localStorage.removeItem("myTodos");
+        // 2. Chạy lại hàm loadData() để gán lại initialTodos
+        loadData();
+    }
+        }
         // 3. Hàm hiển thị danh sách ra màn hình
         function renderList() {
             const ulElement = document.getElementById("todo-list");
@@ -186,11 +194,23 @@
                 
                 if (item.done === true) {
                     li.className = "todo-item completed";
-                    li.innerHTML = `<span class="icon">✔ <span class="task-text">${item.task}</span> </span> <button class="btn-del" onclick=" delTodos(${item.id})"> 🗑️ </button>`;// ngắn chặn sự kiện sang li
+                    li.innerHTML = `
+                    <span class="icon">✔ <span class="task-text">${item.task}</span></span> 
+                    <div class="action-buttons">
+                        <button class="btn-update" onclick="event.stopPropagation(); updateTodos(${item.id})">✏️</button>
+                        <button class="btn-del" onclick="event.stopPropagation(); delTodos(${item.id})">🗑️</button>
+                    </div>
+            `;
 
                 } else {
                     li.className = "todo-item pending";
-                    li.innerHTML = `<span class="icon">○ <span class="task-text">${item.task}</span></span>  <button class="btn-del" onclick=" delTodos(${item.id})"> 🗑️ </button>`;
+                   li.innerHTML = `
+                    <span class="icon">✔ <span class="task-text">${item.task}</span></span> 
+                    <div class="action-buttons">
+                        <button class="btn-update" onclick="event.stopPropagation(); updateTodos(${item.id})">✏️</button>
+                        <button class="btn-del" onclick="event.stopPropagation(); delTodos(${item.id})">🗑️</button>
+                    </div>
+            `;
                 }
 
                 li.onclick = function() {
@@ -237,6 +257,31 @@
             localStorage.setItem("myTodos",JSON.stringify(todos));
             renderList();
         }
+
+        function updateTodos(id) {
+            let findId=todos.find(ele=>ele.id===id);
+            let task=document.getElementById("todo-item");
+            let inputNewName=document.createElement("input");
+            inputNewName.type="text";
+            inputNewName.value=findId.name;
+
+            task.replaceWith("input");
+            inputNewName.focus();
+            
+            function saveDate() {
+                let newName=inputNewName.value.trim();
+                if(newName === ''){
+                alert('Tên công việc không được để trống!');
+                input.focus();
+                return;
+            }
+            findId.name = newName;
+            localStorage.setItem("myTodos",JSON.stringify(todos));
+            renderTask();
+            }
+
+        }
+
 
         loadData();
     </script>
