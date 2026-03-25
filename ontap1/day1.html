@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./day1.css">
+</head>
+
+<body>
+    <div>
+        <input type="text" id="name-todo" placeholder="Nhập tên công việc" >
+        <input type="date" name="" id="deadline">
+        <select name="" id="status">
+            <option value="">Loại công việc</option>
+            <option value="to do">to do</option>
+            <option value="pending">pending</option>
+        </select>
+        <button id="btn-add" onclick=" addTodosList()">Thêm công việc</button>
+    
+    </div><br>
+
+   <div class="search-section">
+        <input type="text" placeholder="Tìm kiếm công việc" id="findTodo" oninput="findTodoByName()">
+        <select name="" id="todos">
+            <option value="">Loại công việc</option>
+            <option value="todo">to do</option>
+            <option value="pending">pending</option>
+        </select>
+        <button onclick="findTodoByName()">Tìm kiếm</button>
+    </div>
+
+    <h3>Danh sách công việc</h3>
+    <ul id="todos-list">
+        <!-- <li>CV 1 - Ngày đến hạn - Loại công việc <button>Sửa</button>  <button>Xóa</button></li>
+        <li>CV 2 - Ngày đến hạn - Loại công việc <button>Sửa</button>  <button>Xóa</button></li>  
+        <li>CV 3 - Ngày đến hạn - Loại công việc <button>Sửa</button>  <button>Xóa</button></li> -->
+    </ul>
+   
+
+   <script src="./day1.js"></script>
+</body>
+</html>

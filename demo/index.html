@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rikkei Tech Hub</title>
+
+    <script>
+        let savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark-theme');// gán cho thẻ html class "dark-theme" là giao diện tối
+        }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+       
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff; 
+            color: #000000; 
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container { width: 100%; max-width: 800px; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        header h1 { font-size: 24px; }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #f39c12; 
+        }
+
+        .card {
+            background-color: #f8f9fa; 
+            border-radius: 12px;
+            padding: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .card h2 { margin-bottom: 20px; font-size: 20px; }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            color: #4a4a4a;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* giao diện tối */
+        html.dark-theme body {
+            background-color: #121212;
+            color: #ffffff; 
+        }
+
+        html.dark-theme .card {
+            background-color: #1e1e1e; 
+        }
+
+        html.dark-theme .card p {
+            color: #b3b3b3; 
+        }
+
+        html.dark-theme .theme-toggle {
+            color: #f1c40f; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Rikkei Tech Hub</h1>
+            <button class="theme-toggle" id="btn-toggle">☀️</button> 
+        </header>
+
+        <main class="card">
+            <h2>AI đang thay đổi ngành công nghệ Việt Nam như thế nào?</h2>
+            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop" alt="AI Technology">
+            
+            <p>Trong những năm gần đây, trí tuệ nhân tạo (AI) đã không còn là khái niệm xa vời. Tại Việt Nam, hàng loạt startup và doanh nghiệp lớn đã bắt đầu tích hợp AI vào sản phẩm và quy trình vận hành.</p>
+            <p>Từ trợ lý ảo, phân tích dữ liệu kinh doanh, nhận diện hình ảnh, đến tối ưu hóa chuỗi cung ứng – AI đang hiện diện ở hầu hết các lĩnh vực. Đặc biệt, sau đại dịch, nhu cầu chuyển đổi số tăng vọt đã thúc đẩy làn sóng ứng dụng AI mạnh mẽ hơn bao giờ hết.</p>
+            <p>Tuy nhiên, thách thức lớn nhất không phải là công nghệ, mà là con người: thiếu nhân lực chất lượng cao, nhận thức về đạo đức AI còn hạn chế, và nguy cơ mất việc làm ở một số ngành truyền thống.</p>
+        </main>
+    </div>
+
+    <script>
+        let btn = document.getElementById('btn-toggle');
+        let htmlTag = document.documentElement; // lấy thẻ ngoài cùng nhất là thẻ <html>
+
+        // Lúc vừa tải trang xong, kiểm tra nếu web đang ở chế độ Tối thì đổi icon thành Mặt trăng
+        // kiểm tra html , trong danh sách class có chưa "dark-theme" không?
+        if (htmlTag.classList.contains('dark-theme')) {
+            btn.innerText = '🌙';
+        }
+        btn.addEventListener('click', function() {
+            
+            htmlTag.classList.toggle('dark-theme');
+
+            if (htmlTag.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark'); 
+                btn.innerText = '🌙'; 
+            } else {
+                localStorage.setItem('theme', 'light'); 
+                btn.innerText = '☀️'; 
+            }
+        });
+    </script>
+</body>
+</html>
